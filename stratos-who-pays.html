@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stratos: Who Pays, Who Gets Paid | Unelected Power | Utah Hive Politics</title>
+<meta name="description" content="MIDA's April 24, 2026 Stratos agreements: a 1.2% payment to MIDA instead of property tax, 80% of the remainder paid back to the developer, a $30 million minimum for Box Elder County, no required school district share, and the questions the records leave open.">
+<link rel="icon" type="image/png" href="hive-bee.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --slate:#2c3e5c;
+    --slate-deep:#1c2a40;
+    --page:#ffffff;
+    --box:#eef2f7;
+    --box-2:#e2e8f1;
+    --ink:#1e2430;
+    --ink-soft:#4a5466;
+    --copper:#9a521f;
+    --copper-bright:#b5652b;
+    --copper-bg:#f8ece2;
+    --rule:#c9d3e1;
+    --on-slate:#e6ecf5;
+    --on-slate-soft:#b9c6da;
+    --ok:#1d6b3a; --part:#8a5a00; --no:#9b1c1c; --unk:#4a5568;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;font-size:112.5%;}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:"Newsreader",Georgia,"Iowan Old Style",serif;line-height:1.55;}
+  a{color:var(--copper);}
+
+
+  .topband{background:var(--slate-deep);color:var(--on-slate);padding:10px 24px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .topband a{color:var(--on-slate);text-decoration:none;border-bottom:1px solid rgba(230,236,245,.4);}
+
+  header.case-header{background:var(--slate);color:#fff;padding:56px 24px 40px;position:relative;overflow:hidden;border-bottom:5px solid var(--copper-bright);}
+  header.case-header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border:1px solid rgba(230,236,245,.15);border-radius:50%;}
+  .case-wrap{max-width:880px;margin:0 auto;position:relative;}
+  .case-eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em;color:#f0b98c;margin:0 0 14px;}
+  .case-title{font-size:2.4rem;line-height:1.14;margin:0 0 10px;font-weight:600;max-width:22ch;}
+  .case-title em{color:#f0b98c;}
+  .case-sub{font-size:1.12rem;color:var(--on-slate);font-style:italic;margin:0 0 24px;max-width:58ch;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.74rem;}
+  .meta-pill{border:1px solid rgba(230,236,245,.35);padding:6px 12px;border-radius:2px;color:var(--on-slate);}
+  .pub-date{margin-top:14px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.76rem;letter-spacing:.03em;color:#f0b98c;}
+
+  main{max-width:880px;margin:0 auto;padding:44px 24px 90px;}
+  section{margin-bottom:52px;}
+  h2.section-head{font-size:1.5rem;margin:0 0 18px;border-bottom:2px solid var(--slate);padding-bottom:10px;color:var(--slate-deep);}
+  h3{color:var(--slate-deep);}
+  p{margin:0 0 16px;max-width:68ch;}
+  ul{max-width:68ch;}
+  .lede{font-size:1.12rem;color:var(--ink-soft);}
+
+  .hs-short{background:var(--box);border:1px solid var(--rule);border-left:6px solid var(--copper-bright);padding:18px 22px;margin:0 0 30px}
+  .hs-short h2{font-size:1.2rem;margin:0 0 10px;border:0;padding:0;color:var(--slate-deep)}
+  .hs-short ul{margin:0;padding-left:20px}
+  .hs-short li{margin-bottom:8px}
+  .hs-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+  .hs-toc a{font-family:Arial,sans-serif;font-size:.82rem;padding:7px 12px;border:1px solid var(--rule);background:var(--box);color:var(--ink);text-decoration:none;border-radius:999px}
+  .hs-toc a:hover{border-color:var(--copper)}
+  .hs-plain{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--copper-bg);border:1px dashed var(--copper);padding:14px 18px;margin:0 0 26px;font-size:1rem}
+  .hs-btn{display:inline-block;background:var(--copper);color:#fff !important;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;padding:10px 16px;border-radius:6px}
+  .hs-pages{background:var(--box);border:1px solid var(--rule);padding:14px 18px;margin:0 0 30px}
+  .hs-pages summary{font-family:Arial,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer}
+  .hs-pages ol{margin:10px 0 0;padding-left:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 18px}
+  .hs-pages li{font-size:.95rem;line-height:1.35}
+  .hs-pages li.cur{font-weight:bold}
+  .hs-pages li.cur a{color:var(--ink);text-decoration:none}
+  .hs-pages small{display:block;font-size:.8rem;color:var(--ink-soft);font-weight:normal}
+
+  .figure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 30px;}
+  .figure-cell{background:var(--slate);color:#fff;padding:22px 18px;text-align:center;}
+  .figure-cell .num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:1.7rem;font-weight:700;color:#f0b98c;display:block;margin-bottom:6px;}
+  .figure-cell .cap{font-size:.84rem;color:var(--on-slate);}
+  @media (max-width:640px){.figure-grid{grid-template-columns:1fr;}}
+
+  .note{background:var(--box);border:1px dashed var(--rule);padding:14px 18px;font-size:.96rem;color:var(--ink-soft);margin:0 0 20px}
+  .callout{background:var(--box);border-left:4px solid var(--slate);padding:16px 20px;margin:18px 0;font-size:.98rem;}
+  .callout strong{color:var(--slate-deep);}
+  .estimate{background:#f8ece2;border:2px solid var(--part);padding:14px 18px;margin:16px 0;font-size:.98rem;}
+  .estimate b{color:var(--part);}
+
+  table.money{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem;margin-bottom:10px}
+  table.money th,table.money td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+  table.money th{background:var(--slate);color:#fff;font-family:Arial,sans-serif;font-size:.82rem}
+  table.money td.n{text-align:right;font-family:Arial,sans-serif;font-weight:bold;white-space:nowrap}
+  table.money tr.total td{font-weight:700;background:var(--box-2)}
+  .tbl-wrap{overflow-x:auto;}
+
+  details.gl{border:1px solid var(--rule);background:#fff;margin-bottom:8px;padding:12px 16px;}
+  details.gl summary{font-weight:700;cursor:pointer;color:var(--slate-deep);}
+  details.gl p{margin:8px 0 0;font-size:.98rem;}
+
+  .legend-v{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 14px;}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px;}
+  .filters button{font:inherit;font-family:Arial,sans-serif;font-size:.95rem;font-weight:600;border:2px solid var(--slate);background:#fff;color:var(--slate);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px;}
+  .filters button[aria-pressed="true"]{background:var(--slate);color:#fff;}
+  .claim{background:#fff;border:1px solid var(--rule);border-left:6px solid var(--unk);padding:16px 18px;margin-bottom:14px;}
+  .claim.ok{border-left-color:var(--ok);} .claim.part{border-left-color:var(--part);} .claim.no{border-left-color:var(--no);} .claim.unk{border-left-color:var(--unk);}
+  .claim .said{font-size:1.2rem;line-height:1.35;margin-bottom:6px;font-weight:600;}
+  .claim .who{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;color:var(--ink-soft);margin-bottom:10px;}
+  .claim p{font-size:1rem;margin-bottom:8px;}
+  .claim ul{margin:0 0 8px;padding-left:20px;}
+  .claim .src{font-size:.86rem;color:var(--ink-soft);font-style:italic;margin:6px 0 0;}
+  .v{display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border:2px solid;margin-bottom:8px;background:#fff;}
+  .v.ok{color:var(--ok);border-color:var(--ok);} .v.part{color:var(--part);border-color:var(--part);}
+  .v.no{color:var(--no);border-color:var(--no);} .v.unk{color:var(--unk);border-color:var(--unk);}
+  .grp{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin:26px 0 10px;}
+
+  .chart{background:#fff;border:1px solid var(--rule);padding:18px 20px;margin:18px 0;}
+  .chart h3{font-size:1.2rem;margin:0 0 6px;}
+  .chart .sub{font-family:Arial,sans-serif;font-size:.88rem;color:var(--ink-soft);margin-bottom:10px;}
+  .chart .src{font-size:.84rem;color:var(--ink-soft);font-style:italic;margin-top:10px;}
+  .bar-row{margin-bottom:16px;}
+  .bar-row .lbl{font-family:Arial,sans-serif;font-size:1rem;font-weight:700;margin-bottom:4px;line-height:1.3;}
+  .bar-track{display:flex;height:42px;background:var(--box);border:1px solid var(--rule);}
+  .bar-track div{display:flex;align-items:center;justify-content:flex-start;padding-left:6px;color:#fff;font-family:Arial,sans-serif;font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;}
+  .b25{background:var(--slate);} .b40{background:var(--copper-bright);color:#fff !important;}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:.92rem;margin-top:6px;}
+  .legend span::before{content:"";display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-3px;}
+  .legend .l25::before{background:var(--slate);} .legend .l40::before{background:var(--copper-bright);}
+
+  .flow{background:var(--box);border:1px solid var(--rule);padding:22px 18px;margin:18px 0;}
+  .flow-row{display:grid;grid-template-columns:1fr;gap:14px;max-width:560px;margin:0 auto;}
+  .flow-row.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:860px;}
+  .fbox{background:#fff;border:3px solid var(--slate);border-radius:8px;padding:16px 18px;font-size:1.02rem;line-height:1.45;text-align:center;}
+  .fbox .fh{font-weight:700;font-size:1.2rem;margin-bottom:6px;color:var(--slate-deep);}
+  .fbox.pub{border-color:#2f6f8f;} .fbox.pub .fh{color:#2f6f8f;}
+  .fbox.co{border-color:var(--copper-bright);} .fbox.co .fh{color:var(--copper);}
+  .fbox.main{background:var(--slate);color:#fff;border-color:var(--slate);} .fbox.main .fh{color:#f0b98c;font-size:1.5rem;}
+  .arrow{text-align:center;font-size:30px;color:var(--copper-bright);margin:10px 0;line-height:1.2;}
+  .arrow span{display:block;font-family:Arial,sans-serif;font-size:1rem;font-weight:700;color:var(--ink-soft);}
+  .diagram-caption{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px;text-align:center;}
+  @media(max-width:700px){.flow-row.three{grid-template-columns:1fr;}}
+
+  #map{height:460px;border:1px solid var(--rule);margin:14px 0;}
+
+  .ask-list{list-style:none;margin:0;padding:0;max-width:none}
+  .ask-list li{background:var(--box);border-left:4px solid var(--copper-bright);padding:14px 18px;margin-bottom:10px;font-size:.98rem;}
+  .ask-list li strong{color:var(--copper);}
+
+  .tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--copper-bright)}
+  .tl li{position:relative;padding:0 0 18px 22px;font-size:1rem}
+  .tl li::before{content:"";position:absolute;left:-11px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--copper-bright)}
+  .tl li b{display:block;font-family:Arial,sans-serif;font-size:.9rem;color:var(--copper)}
+  .hs-updates{font-family:Arial,sans-serif;font-size:.85rem;color:var(--ink-soft);margin-top:14px}
+
+  .hs-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .hs-cards a{display:block;background:var(--box);border:1px solid var(--rule);border-top:5px solid var(--copper-bright);padding:14px 16px;text-decoration:none;color:var(--ink)}
+  .hs-cards a b{display:block;margin-bottom:4px}
+  .hs-cards a span{font-size:.88rem;color:var(--ink-soft)}
+  .hs-flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .hs-flip{text-align:left;background:var(--box);border:1px solid var(--rule);border-top:5px solid var(--slate);padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);min-height:96px}
+  .hs-flip .ft{font-weight:bold;font-size:1.05rem}
+  .hs-flip .fh{font-family:Arial,sans-serif;font-size:.75rem;color:var(--ink-soft);margin-top:6px}
+  .hs-flip .fd{display:none;margin-top:8px;font-size:.95rem}
+  .hs-flip[aria-expanded="true"] .fd{display:block}
+  .hs-flip[aria-expanded="true"] .fh{display:none}
+  .hs-counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .hs-counter div{background:var(--slate);color:#fff;padding:14px;text-align:center}
+  .hs-counter .n{font-family:Arial,sans-serif;font-size:1.8rem;font-weight:bold}
+  .hs-counter .l{font-size:.82rem}
+
+  .sources-block{background:transparent;border:none;border-top:2px solid var(--slate);padding:0;margin-top:8px}
+  .sources-block summary{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85rem;letter-spacing:.04em;color:var(--ink);padding:14px 0;cursor:pointer}
+  .sources-block ol{margin:0 0 16px;padding-left:20px;font-size:.92rem;color:var(--ink-soft);max-width:none}
+  .sources-block li{margin-bottom:10px;}
+
+  footer{background:var(--slate-deep);color:var(--on-slate-soft);padding:32px 24px;text-align:center;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.76rem;letter-spacing:.04em;}
+  footer a{color:#f0b98c;}
+  @media(max-width:700px){
+    main{padding:34px 16px 80px}
+    header.case-header{padding:40px 16px 30px}
+    .case-title{font-size:1.8rem}
+    .topband{padding:10px 16px}
+  }
+
+/* ===== Unelected Power standard (slate blue & copper) — header, footer, Where/Who, call number ===== */
+.up-top{background:#1c2a40;color:#b9c6da;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.up-top .in{max-width:900px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.up-top a{color:#e6ecf5;text-decoration:none}
+.up-ww{max-width:900px;margin:26px auto 6px;padding:0 20px}
+.up-where{border:3px solid #2c3e5c;border-radius:10px;overflow:hidden;background:#fff}
+.up-where-h{background:#2c3e5c;color:#fff;padding:12px 18px}
+.up-lbl{font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#f3c9a6}
+.up-where-h .pl{font-size:21px;font-weight:700;margin-top:2px}
+.up-who{margin:14px 16px 16px;border:2px solid #9a521f;border-radius:8px}
+.up-who-h{background:#f8ece2;color:#9a521f;padding:6px 12px;font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;border-bottom:2px solid #9a521f}
+.up-who ul{list-style:none;margin:0;padding:6px 12px}
+.up-who li{padding:6px 0;border-bottom:1px solid #e3e8ef;font-size:17px;margin:0}
+.up-who li:last-child{border-bottom:none}
+.up-who li b{color:#2c3e5c}
+.up-connect ul{list-style:none;margin:0;padding:0}
+.up-connect li{border:1px solid #c9d3e1;border-left:5px solid #9a521f;background:#fff;padding:10px 14px;margin:0 0 10px;font-size:17px}
+.up-connect li a{font-weight:700;color:#2c3e5c}
+.up-connect li span{display:block;color:#4a5466;font-size:15.5px;margin-top:2px}
+.up-sources details{border:1px solid #c9d3e1;background:#eef2f7;padding:12px 16px}
+.up-sources summary{cursor:pointer;font:600 15px 'IBM Plex Mono',monospace;color:#2c3e5c}
+.up-sources li{margin:8px 0;font-size:16px}
+.up-foot{background:#1c2a40;color:#b9c6da;margin-top:30px;padding:28px 0 36px;font-size:16px}
+.up-foot .in{max-width:900px;margin:0 auto;padding:0 20px}
+.up-foot a{color:#f3c9a6}
+#up-shelf{border:2px dashed #b9c6da;border-radius:10px;padding:16px 18px;margin-bottom:20px;color:#e6ecf5}
+.up-cn-big{font:600 17px 'IBM Plex Mono',monospace;margin-bottom:12px}
+.up-cn-big b{color:#f3c9a6}
+.up-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.up-nav-btn{flex:1;min-width:220px;background:#2c3e5c;border:1px solid #4a6185;border-radius:8px;padding:12px 14px;color:#fff;text-decoration:none;font-size:16px}
+.up-nav-btn:last-child{text-align:right}
+.up-nav-btn b{color:#f3c9a6;font-family:'IBM Plex Mono',monospace}
+.up-nav-btn.up-off{opacity:.5}
+.up-list summary{cursor:pointer;font:600 15px 'IBM Plex Mono',monospace;color:#f3c9a6;margin-bottom:6px}
+.up-list ol{list-style:none;margin:8px 0 0;padding:0}
+.up-list li{margin:0;padding:5px 0;border-bottom:1px solid #2f4466}
+.up-list li a{color:#e6ecf5;text-decoration:none}
+.up-list li.up-shelf-head{color:#f3c9a6;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.1em;padding-top:12px;border-bottom:none}
+.up-list li.up-here a{color:#fff;font-weight:700}
+.up-cn{font-family:'IBM Plex Mono',monospace;color:#f3c9a6;margin-right:6px}
+.up-search{font-size:15px;margin-top:12px}
+.up-sub{font-size:14.5px;margin-top:8px;color:#b9c6da}
+  .up-connect h2,.up-sources h2{font-size:1.5rem;margin:0 0 18px;border-bottom:2px solid var(--slate);padding-bottom:10px;color:var(--slate-deep);}
+  .up-sources ul{max-width:none;padding-left:20px;color:var(--ink-soft);}
+  .up-connect ul,.up-who ul{max-width:none;}
+
+/* Utah Hive Politics branding bars (top and bottom) */
+.hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px;}
+.hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none;}
+.hb-bar img{width:52px;height:52px;border-radius:4px;display:block;flex:none;}
+.hb-name{font-family:'Cinzel','Trajan Pro',Georgia,serif;color:#d4af37;font-size:16px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;display:block;}
+.hb-sub{font-family:Georgia,serif;font-style:italic;color:#b8956a;font-size:12.5px;letter-spacing:.02em;display:block;margin-top:2px;}
+.hb-foot{background:#0d0b0a;color:#b8956a;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif;}
+.hb-foot img{width:52px;height:52px;display:block;margin:0 auto 10px;}
+.hb-foot .hb-name{font-size:14px;}
+.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7650;margin-top:8px;display:block;}
+@media(max-width:600px){.hb-bar{padding:8px 16px}.hb-bar img{width:38px;height:38px}.hb-name{font-size:13px}.hb-sub{font-size:11.5px}}
+
+.hb-line-top{display:block;font-family:Georgia,serif;color:#e8d9b5;font-size:13px;margin-top:4px}
+.hb-line{max-width:720px;margin:14px auto 0;color:#e8d9b5;font-size:15.5px;line-height:1.5}
+.hb-tips{margin:16px 0 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hb-btn{display:inline-block;border:2px solid #d4af37;background:#d4af37;color:#0d0b0a;font:700 15px Georgia,serif;padding:10px 18px;border-radius:6px;text-decoration:none}
+.hb-btn2{background:transparent;color:#d4af37}
+.hb-small{font-size:12.5px;color:#8a7650;margin:6px 0 0}
+@media(max-width:600px){.hb-line-top{font-size:11.5px}}
+
+/* Round 2: short version + questions to ask */
+.up-short{max-width:900px;margin:24px auto 6px;padding:18px 22px;background:#f8ece2;border-left:6px solid #9a521f;border-radius:6px}
+.up-short h2{margin:0 0 8px;font-size:24px;color:#2c3e5c;border:0;padding:0}
+.up-short ul{margin:0;padding-left:22px}
+.up-short li{font-size:18.5px;margin:6px 0}
+.up-short-more{margin:10px 0 0}
+.up-short-more a{font-weight:700;color:#9a521f}
+.up-ask{max-width:900px;margin:26px auto;padding:0 20px}
+.wrap .up-ask{padding:0;margin:26px 0}
+.up-ask ul{margin:0;padding-left:22px}
+.up-ask li{font-size:18px;margin:10px 0}
+@media(max-width:940px){.up-short{margin-left:16px;margin-right:16px}}
+.claim p.added{background:#f8ece2;border-left:3px solid #b5652b;padding:6px 10px;font-size:.97rem}
+
+.hs-parts{background:#F2F5FA;border:2px solid #1D4ED8;border-radius:6px;padding:14px 16px;margin:0 0 24px;font-family:Arial,sans-serif}
+.hs-parts .lab{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;font-weight:bold;color:#14213D;margin:0 0 8px}
+.hs-parts ol{margin:0 0 10px;padding-left:24px;font-size:1rem;line-height:1.45}
+.hs-parts li.cur{font-weight:bold}
+.hs-parts .nav{display:flex;flex-wrap:wrap;gap:10px}
+.hs-parts .nav a{display:inline-block;background:#1D4ED8;color:#fff;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:5px;font-size:1rem}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.score div{border:2px solid #c9d3e3;border-radius:6px;padding:12px;text-align:center;background:#fff}
+.score .n{font-size:2.1rem;font-weight:700;line-height:1.1}
+.score .l{font-size:1rem}
+.bill .meta{font-size:1rem;margin:4px 0 6px}
+.bill .votes{font-family:Arial,sans-serif;font-size:.98rem;background:#f4f6fa;border-radius:4px;padding:6px 8px;display:inline-block;margin:4px 0}
+.rub{display:inline-block;font-family:Arial,sans-serif;font-size:.85rem;border:1px solid #9aa7bd;border-radius:12px;padding:2px 9px;margin:2px 4px 2px 0}
+.dnu{border:3px solid #b5652b;border-radius:6px;padding:12px 14px;background:#fff7ef;margin:14px 0}
+
+.mm{background:#fff;border:1px solid var(--rule);padding:18px 12px;margin:18px 0;overflow-x:auto}
+.mm .mermaid{min-width:600px;text-align:center}
+.mm .cap{font-family:Arial,sans-serif;font-size:1rem;color:var(--ink-soft);margin-top:10px;text-align:center}
+.bar100{display:flex;height:64px;border:1px solid var(--rule);margin:10px 0 6px}
+.bar100 div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:Arial,sans-serif;font-weight:700;font-size:1.05rem;text-align:center;line-height:1.15;padding:0 4px}
+.hb{margin:14px 0}
+.hb .lbl{font-family:Arial,sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:4px}
+.hb .track{background:var(--box);border:1px solid var(--rule);height:40px;display:flex}
+.hb .fill{display:flex;align-items:center;padding-left:8px;color:#fff;font-family:Arial,sans-serif;font-weight:700;font-size:1rem;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="hive-bee.png" alt="The Weber County Hive bee seal"><span><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-line-top">The people's publication. We investigate what's best for the public as a whole, not any party or special interest.</span></span></a></div>
+<div class="up-top"><div class="in"><span><a href="index.html">← All Unelected Power pages</a> &nbsp;·&nbsp; <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Hive library ↗</a></span></div></div>
+<header class="case-header">
+  <div class="case-wrap">
+    <p class="case-eyebrow">CASE FILE · WHO DECIDES SERIES · PART 3 FOLLOW-UP · UP 100.17</p>
+    <h1 class="case-title">Stratos: <em>who pays, who gets paid, and what the records don't add up.</em></h1>
+    <p class="case-sub">MIDA's own April 24, 2026 agreements for the Stratos data center project in Box Elder County: how the property tax deal works, what the county and the school district get, what the state is still negotiating, and the questions the records leave open.</p>
+    <div class="meta-row">
+      <span class="meta-pill">Agency: Military Installation Development Authority</span>
+      <span class="meta-pill">Board vote: April 24, 2026, all present aye</span>
+      <span class="meta-pill">County consent: May 4, 2026</span>
+    </div>
+    <p class="pub-date">Posted Dec. 6, 2026 &middot; Updated Dec. 6, 2026</p>
+  </div>
+</header>
+<div class="up-ww"><div class="up-where"><div class="up-where-h"><div class="up-lbl">WHERE</div><div class="pl">Hansel Valley and nearby land in unincorporated western Box Elder County · Stratos project area (first planned at about 40,000 acres; reported in later news coverage at about 20,000)</div></div><div class="up-who"><div class="up-who-h">WHO</div><ul>
+<li><b>MIDA board</b> — adopted the plan, standards, development agreement, energy tax and county agreement on April 24, 2026; every item passed with all present voting aye</li>
+<li><b>O'Leary Digital Utah Development Company, LLC</b> — the "Master Developer" in the 30-year development agreement</li>
+<li><b>Paul Morris</b> — MIDA executive director at the time; explained the money terms to the board</li>
+<li><b>Box Elder County Commission</b> — consented and approved the county agreement (Resolutions 26-11 and 26-12) on May 4, 2026</li>
+<li><b>Box Elder School District</b> — not a party to either agreement</li>
+<li><b>State of Utah</b> — would share MIDA's 20%; that agreement "has not been negotiated yet"</li>
+</ul></div></div></div>
+<main>
+
+<section class="hs-short" id="short"><h2>The short version</h2><ul>
+<li>On the data centers and power plants, the developer pays a set <b>1.2% payment</b> instead of regular property tax. That payment goes to <b>MIDA</b>, not to the county, schools and other local taxing entities (Utah Code 63H-1-501(4)).</li>
+<li>MIDA's agreement then pays most of it back. <b>All</b> of the payment on equipment in the data centers (computers, chips) is reimbursed. On land and buildings, MIDA reimburses part, then pays <b>80% of the rest back to the developer</b>. MIDA keeps 20% and plans to split it with the state.</li>
+<li>Worked out from the agreement's own percentages: of every <b>$100</b> billed on land and buildings, about <b>$15.45</b> stays with the public side. Of every $100 billed on data center equipment, <b>$0</b> stays.</li>
+<li>Box Elder County gets a separate deal: a municipal energy tax plus local sales tax, with a promised minimum of <b>$30 million a year</b> in the first phase and <b>$108 million</b> at full build.</li>
+<li>The school district gets no required share. The county agreement says the county "may, but is not obligated to," coordinate with Box Elder School District.</li>
+<li>The county asked for <b>$16.2 million up front</b> for deputies, EMTs and firefighters. It got three yearly payments of $5.4 million instead, starting only <b>after the first building permit</b>. County officials said meaningful project revenue is about <b>three years</b> away.</li>
+<li>The developer's agreement has <b>no termination right</b> for either side, <b>no jobs guarantee</b> and <b>no personal guarantee</b> that we found. MIDA's only remedy is to go to court to enforce it.</li>
+<li>No public record we found adds up the total cost of the breaks, or the county's cost to serve the project.</li>
+</ul></section>
+
+<nav class="hs-toc" aria-label="On this page"><a href="#origin">Who came to whom</a><a href="#timeline">How it was approved</a><a href="#deal">The property tax deal</a><a href="#calc">Try the numbers</a><a href="#county">Box Elder County</a><a href="#gap">The money gap</a><a href="#bound">What's binding</a><a href="#statements">Statements to test</a><a href="#playbook">If they answer…</a><a href="#bank">All 29 topics</a><a href="#checks">Auditor, Legislature, public</a><a href="#board">Who's leaving the board</a><a href="#jobs">Jobs</a><a href="#schools">The school district</a><a href="#state">The state</a><a href="#open">What isn't added up</a><a href="#right">What went right</a><a href="#map">Map</a><a href="#people">People</a><a href="#dontshow">What records don't show</a><a href="#ask">Questions to ask</a><a href="#sources">Sources</a></nav>
+
+<section id="timeline"><h2 class="section-head">How it was approved</h2>
+<div class="mm"><pre class="mermaid">
+flowchart TD
+  A["January 2026<br/>Governor's economic office<br/>refers Stratos to MIDA"] --> B["April 22<br/>County Commission's<br/>first public meeting"]
+  B --> C["April 24, morning<br/>MIDA board approves plan,<br/>agreements and energy tax"]
+  C --> D["April 24, 5 p.m.<br/>County meeting set<br/>to give consent"]
+  D --> E["May 4<br/>County consents and<br/>signs its agreement"]
+  E --> F["May 8<br/>Residents file papers<br/>for a referendum"]
+  F --> G["June 3<br/>Lawsuit filed<br/>against MIDA and county"]
+  G --> H["July<br/>MIDA says it is<br/>paused on Stratos"]
+</pre><p class="cap">Sources: Utah News Dispatch (January referral, as told to commissioners); FOX 13 timeline; MIDA board audio and minutes; county May 4 notice; Better Utah. The 5 p.m. meeting is what the board was told on April 24; the county's recorded consent vote is May 4.</p></div>
+</section>
+
+<section id="origin"><h2 class="section-head">Who came to whom</h2>
+<p class="lede">What the records and reporting show about how the project reached Utah officials, and then MIDA, before Box Elder County was told.</p>
+<ul class="tl">
+<li><b>Oct. 27, 2025</b>West GenCo LLC is formed in Wyoming (state business filing; organizer Darwin Fielding). West GenCo later partners with O'Leary Digital on the project.</li>
+<li><b>Late 2025</b>Reporting by The Verge says Utah developer Austin Pritchett began approaching Hansel Valley landowners. Former U.S. Rep. Jason Chaffetz has said his role was "to simply match people that were putting the project together here in Utah with Kevin O'Leary" (KSL).</li>
+<li><b>Late 2025</b>Kevin O'Leary said on national TV (April 27, 2026) that he met Gov. Cox, Speaker Schultz and Senate President Adams about the project in late 2025.</li>
+<li><b>Dec. 16, 2025</b>Government strategist Alexander Tarbet emails Gov. Cox's office for O'Leary, saying O'Leary will visit in January to discuss a Utah data center (Salt Lake Tribune, through a records request).</li>
+<li><b>Around December–January</b>Representatives of O'Leary's company and MIDA take the plans to Gov. Cox's office to seek his support (Deseret News).</li>
+<li><b>Jan. 8, 2026</b>O'Leary meets Gov. Cox and other Utah leaders. The governor's office released photos but declined to release the planning document made for the meeting (Salt Lake Tribune).</li>
+<li><b>January 2026</b>The Governor's Office of Economic Opportunity refers Stratos to MIDA "after recognizing the military use," Paul Morris told county commissioners. The governor's FAQ says the Undersecretary of the Air Force asked MIDA to find locations.</li>
+<li><b>Feb. 17</b>O'Leary Digital and West GenCo announce "Wonder Valley Utah." The next day, a water district trustee says West GenCo is buying parcels.</li>
+<li><b>March 25–26</b>Box Elder County commissioners first hear details from MIDA, with no public notice; on March 26, two commissioners and MIDA staff meet at a landowner's family property (FOX 13; Salt Lake Tribune).</li>
+<li><b>April 24</b>MIDA approves. Its development agreement says the developer "brought the Development Project to MIDA" and "contracted with all of the landowners." A county vote set for that day is postponed.</li>
+<li><b>May 4</b>The county consents. The same day, lobbyist Casey Hill registers to represent O'Leary Ventures (state lobbyist register, through June 11).</li>
+</ul>
+<div class="callout"><strong>Why MIDA and not the county? What the records say:</strong> two reasons are given. One is military use: the state economic office's referral and the Air Force request. The other is tools: MIDA staff told the board this was "the first time we had to pull out all the tools of MIDA." Those tools include the 1.2% payment and 80% payback, the energy tax, public infrastructure districts, revenue sharing with the state through state land, and land use authority that county ordinances don't reach (Utah Code 63H-1-202). <strong>Not in any record we found:</strong> who first suggested MIDA, and when.</div>
+<ul class="ask-list">
+<li><strong>Gov. Spencer Cox's office:</strong> Who in your office first suggested sending Stratos to MIDA, and on what date? Will you release the January 8 planning document?</li>
+<li><strong>Governor's Office of Economic Opportunity:</strong> What "military use" did you identify, and is the referral to MIDA in writing?</li>
+<li><strong>MIDA:</strong> When did MIDA staff first talk with the developer's team: before or after the January 8 meeting? Who was there?</li>
+<li><strong>MIDA:</strong> Is the Air Force's request in writing, and did it come before or after the developer had land under contract?</li>
+<li><strong>Speaker Mike Schultz and Senate President Stuart Adams:</strong> O'Leary said he met you about the project in late 2025. When was that meeting, and who arranged it?</li>
+<li><strong>Box Elder County Commission:</strong> When did any county official first hear of the project, from whom, and why was the March 25 meeting not publicly noticed?</li>
+</ul>
+<p class="note">Checked against the original sources on Dec. 6, 2026: The Verge's reporting on Austin Pritchett and Jason Chaffetz, O'Leary's April 27, 2026 TV statement, and West GenCo's Wyoming filing.</p>
+</section>
+
+<section id="deal"><h2 class="section-head">The property tax deal, step by step</h2>
+<p class="lede">Normally, a new building pays property tax to the county, the school district and other local taxing entities. In most MIDA project areas, MIDA keeps a share of the growth (often 75%) and the local entities keep the rest. MIDA staff told the board that split "didn't work financially" for Stratos, so a different system was written into the agreements.</p>
+<div class="flow">
+  <div class="flow-row"><div class="fbox main"><div class="fh">1. No certificate of occupancy</div>Data centers and power plants get a "Letter of Completion" instead. A certificate of occupancy "shall not be issued" for them.<br><small>Development agreement §11(a)</small></div></div>
+  <div class="arrow">↓<span>so the law's in-lieu payment applies</span></div>
+  <div class="flow-row"><div class="fbox"><div class="fh">2. A 1.2% payment to MIDA</div>"The LOC Payments equal 1.2% of the taxable value on all real and personal property in the Compute Complex." State law sends this payment to MIDA.<br><small>Development agreement §13(a); Utah Code 63H-1-501(4)</small></div></div>
+  <div class="arrow">↓<span>then MIDA pays some back</span></div>
+  <div class="flow-row three">
+    <div class="fbox co"><div class="fh">Data center equipment</div>Payments on personal property in a data center campus "shall be reimbursed to the Taxpayer." All of it.<br><small>§13(a)(i)</small></div>
+    <div class="fbox co"><div class="fh">Land and buildings</div>MIDA reimburses 0.273% of value, bringing 1.2% down to the county's usual rate (about 0.927%).<br><small>§13(a)(ii)</small></div>
+    <div class="fbox co"><div class="fh">What's left</div>"Divided 80%-20%." The 80% "shall be paid to the Master Developer."<br><small>§13(a)(iii)–(iv)</small></div>
+  </div>
+  <div class="arrow">↓</div>
+  <div class="flow-row"><div class="fbox pub"><div class="fh">MIDA keeps 20%</div>Staff said MIDA would split it with the State of Utah, estimating about $49 million a year to MIDA "for military purposes" at full build if split 50-50. The state agreement "has not been negotiated yet."<br><small>April 24 board meeting audio, about 1:20–1:22</small></div></div>
+  <p class="diagram-caption">Where a Stratos property payment goes, from MIDA's own agreement</p>
+</div>
+<div class="callout"><strong>Why the state shares at all:</strong> staff told the board that including state trust land as a buffer next to the Utah Test and Training Range is what "allows under the MIDA law for us to be able to share revenue with the state." (Board audio, about 1:20:36–1:20:59.)</div>
+<div class="tbl-wrap"><table class="money">
+<tr><th>On every $100 of the 1.2% payment billed on land and buildings</th><th>Amount</th></tr>
+<tr><td>Reimbursed to bring 1.2% down to about 0.927% (0.273 ÷ 1.2)</td><td class="n">$22.75</td></tr>
+<tr><td>Paid back to the developer (80% of the remaining $77.25)</td><td class="n">$61.80</td></tr>
+<tr class="total"><td>Kept by MIDA, to share with the state (20% of $77.25)</td><td class="n">$15.45</td></tr>
+<tr><td>Required share to Box Elder County, the school district or other local taxing entities</td><td class="n">$0</td></tr>
+</table></div>
+<h3 style="margin-top:22px">Where each $100 of the payment on land and buildings goes</h3>
+<div class="bar100">
+<div style="width:22.75%;background:#4a5466">$22.75<br/>reimbursed</div>
+<div style="width:61.8%;background:#b5652b">$61.80 paid back to the developer</div>
+<div style="width:15.45%;background:#2c3e5c">$15.45<br/>MIDA</div>
+</div>
+<p class="note">Local taxing entities' required share: $0. On data center equipment, all $100 is reimbursed.</p>
+<p class="note">Our calculation, using only the percentages in development agreement §13(a). It covers value above the land's starting ("base") value. The base value keeps paying regular property tax to all local taxing entities.</p>
+</section>
+
+<section id="calc"><h2 class="section-head">Try the numbers</h2>
+<p>Move the slider to pick a taxable value for buildings and land improvements. The page applies the agreement's percentages. Data center equipment is left out because all of its payment is reimbursed.</p>
+<div class="chart">
+  <label for="val" style="font-family:Arial,sans-serif;font-weight:700">Taxable value of buildings and land improvements: <span id="valout"></span></label>
+  <input id="val" type="range" min="100" max="20000" step="100" value="1000" style="width:100%;accent-color:#b5652b;margin:12px 0">
+  <div class="hs-counter">
+    <div><div class="n" id="c1"></div><div class="l">1.2% billed to the developer</div></div>
+    <div><div class="n" id="c2"></div><div class="l">Paid back to the developer</div></div>
+    <div><div class="n" id="c3"></div><div class="l">Kept by MIDA (to share with the state)</div></div>
+    <div><div class="n" id="c4"></div><div class="l">Regular tax at about 0.927%, for comparison</div></div>
+  </div>
+  <p class="src">Values in millions of dollars. Illustration only: the real taxable value depends on what is built and how the county assesses it.</p>
+</div>
+</section>
+
+<section id="county"><h2 class="section-head">What Box Elder County gets</h2>
+<ul>
+<li><b>A municipal energy tax.</b> The county's signed agreement sets it at "at least 0.5%" on data center campuses and 6% on all other energy users (§6(a)). (The draft in MIDA's April 24 packet listed ".05%"; the signed copy on the county's website says 0.5%.)</li>
+<li><b>Local sales tax</b> from the project.</li>
+<li><b>Estimates and a floor.</b> The signed agreement calls $30 million (first phase) and $108 million (full build) "approximately" and "only estimates." The actual guarantee is a floor: MIDA will adjust the energy tax so the county gets "at least $10,000.00 annually for each megawatt of nameplate capacity," adjusted for inflation after year five and never decreased (§6(b)). By our math, that floor is about $30 million at 3,000 megawatts, $75 million at 7,500 and $90 million at 9,000.</li>
+<li><b>Three upfront payments</b> of $5,400,000 a year (§6(e)). The first is due within 30 days of the first building permit, then one and two years later. They are "intended to mitigate the initial impacts to the County." The agreement's background says MIDA "will make" them; §6(e) names the developer as the payer.</li>
+<li><b>In return,</b> the county provides "only" the services in Exhibit B: road maintenance and snow removal on county-dedicated roads, and "Emergency Services: Police, Ambulance, and Fire" (§4(a), Exhibit B).</li>
+<li><b>No exit clause for the county.</b> The agreement runs 50 years. It has no termination or withdrawal right for the county. Changes need a written amendment both sides sign (§§1, 15). Disputes go to nonbinding mediation first (§7). It was signed by Commission Chair Tyler Vincent, effective May 4, 2026.</li>
+</ul>
+<h3 style="margin-top:22px">The county's guaranteed floor vs. the estimates (millions of dollars a year)</h3>
+<div class="hb"><div class="lbl">First phase, 3,000 megawatts</div>
+<div class="track"><div class="fill" style="width:27.8%;background:#2c3e5c">Floor $30M</div></div>
+<div class="track" style="margin-top:4px"><div class="fill" style="width:27.8%;background:#b5652b">Estimate ~$30M</div></div></div>
+<div class="hb"><div class="lbl">7,500 megawatts (size in later reporting)</div>
+<div class="track"><div class="fill" style="width:69.4%;background:#2c3e5c">Floor $75M</div></div>
+<div class="track" style="margin-top:4px"><div class="fill" style="width:0%;background:#b5652b"></div><span style="padding-left:8px;align-self:center;font-family:Arial,sans-serif">No estimate given</span></div></div>
+<div class="hb"><div class="lbl">Full build, 9,000 megawatts</div>
+<div class="track"><div class="fill" style="width:83.3%;background:#2c3e5c">Floor $90M</div></div>
+<div class="track" style="margin-top:4px"><div class="fill" style="width:100%;background:#b5652b">Estimate ~$108M</div></div></div>
+<p class="note">Navy = the written guarantee ($10,000 per megawatt, county agreement §6(b)); copper = the agreement's own estimates. Floor amounts are our math from the per-megawatt rate.</p>
+<div class="estimate"><b>Why 0.5%?</b> State law lets the energy tax go up to 6%. Staff told the board each 1% is "over a hundred million dollars" a year and "we don't want to strangle the goose that lays the golden egg." The numbers assume power at about 11 cents per kilowatt-hour. The power plants and the data centers belong to the same project, so the developer's side sells the power to itself. (Board audio, about 1:11:18–1:12:09.)</div>
+</section>
+
+<section id="gap"><h2 class="section-head">Before the revenue arrives</h2>
+<p>Box Elder County told MIDA it would need $16.2 million to cover the project's early costs, including eight sheriff's deputies, six EMTs and sixteen firefighters, and asked for it up front, according to records reported by The Salt Lake Tribune. More than $14 million of it was for public safety and emergency services. MIDA countered that it was more than the developer expected and that payments could be spread over three years, since the money wouldn't be needed until construction began.</p>
+<p>The county attorney wrote that the county "does not anticipate receiving meaningful project-related revenues for approximately three years."</p>
+<div class="tl-wrap"><ul class="tl">
+<li><b>Before the first building permit</b>No upfront payment is due. County staff time, legal work and planning come first. The county hired outside attorneys for what one called "furious negotiations" over less than two weeks.</li>
+<li><b>Within 30 days of the first building permit</b>$5.4 million</li>
+<li><b>One year later</b>$5.4 million</li>
+<li><b>Two years later</b>$5.4 million (total $16.2 million)</li>
+<li><b>After that</b>The county depends on the energy tax and sales tax actually arriving, with the per-megawatt floor once power plants are running.</li>
+</ul></div>
+<div class="estimate"><b>What the records don't answer:</b> who covers the county's costs before the first permit, whether $16.2 million is enough if construction takes longer than three years, and who pays if the project stops partway.</div>
+<h3 style="margin-top:22px">Three different milestones</h3>
+<ol style="font-size:1.05rem">
+<li>Who pays the public's project costs before revenue begins?</li>
+<li>When does project revenue cover the public services the project needs?</li>
+<li>When do people who already live here see an actual net gain, after the payback and all costs?</li>
+</ol>
+<p>No record we found gives a year for any of the three.</p>
+<div class="tbl-wrap"><table class="money">
+<tr><th>If MIDA says…</th><th>Ask next…</th></tr>
+<tr><td>The developer pays for everything.</td><td>Can you provide an accounting of every public cost so far and what has been reimbursed?</td></tr>
+<tr><td>The county gets $16.2 million.</td><td>What happens if that runs out before regular revenue arrives?</td></tr>
+<tr><td>The county will get $30 million a year.</td><td>How much is left after the added police, ambulance, fire and road costs?</td></tr>
+<tr><td>Taxpayers won't pay anything.</td><td>Does that include state taxpayers, school district taxpayers and people outside the project area?</td></tr>
+<tr><td>The project creates its own revenue.</td><td>How much of it goes back to the developer, and how much is left for existing public needs?</td></tr>
+<tr><td>We can't predict that.</td><td>Then what financial evidence did the board have that the deal was a good one before it voted?</td></tr>
+</table></div>
+<h3 style="margin-top:22px">What a full public accounting would show, year by year</h3>
+<p>We found no published analysis with any of these. A complete one would show, for each year of the agreement:</p>
+<ul>
+<li>Public spending tied to Stratos, including state and county regulatory costs</li>
+<li>Developer payments, and money paid back to the developer</li>
+<li>Tax revenue created, tax breaks and exemptions</li>
+<li>Infrastructure district debt and interest</li>
+<li>Added school, fire, police and ambulance costs</li>
+<li>Net revenue left for existing public needs, and the year the public breaks even</li>
+</ul>
+<p>And it would show three cases: full build, partial build, and the project stopping.</p>
+</section>
+
+<section id="bound"><h2 class="section-head">What the developer is bound to, and what it isn't</h2>
+<div class="tbl-wrap"><table class="money">
+<tr><th>In the development agreement (April 24 packet)</th><th>What it says</th></tr>
+<tr><td>Deadline</td><td>Within 5 years, submit the Phase 1 plan and build at least 3 gigawatts of power at the Hansel Valley energy site (§4(b))</td></tr>
+<tr><td>Spending</td><td>Developer commits to "further expend hundreds of millions of dollars" on Phase 1 (§3(h)(i))</td></tr>
+<tr><td>Term</td><td>30 years (§2)</td></tr>
+<tr><td>If someone breaks it</td><td>60 days to fix it. The other side's "sole and exclusive remedy" is a lawsuit to enforce it. "Neither Party shall have a right to terminate" (§15)</td></tr>
+<tr><td>Selling the rights</td><td>Can be assigned with MIDA's acceptance, which "shall not be unreasonably withheld," for a "reputable and experienced developer with the financial wherewithal." Transfers to affiliates, joint ventures and lenders don't count as assignments (§16)</td></tr>
+<tr><td>Lenders</td><td>Get notice of any default, 90 extra days to fix it, and can ask for a new agreement if it ends (§18)</td></tr>
+<tr><td>Changes after the vote</td><td>The executive director could make "such changes as MIDA's Executive Director deems necessary or appropriate" before signing, "in keeping with the general intent" (Resolution 2026-08)</td></tr>
+<tr class="total"><td>Not found</td><td>A jobs guarantee, local hiring rule, clawback of incentives, personal guarantee, or cleanup bond</td></tr>
+</table></div>
+<p class="note">Read from the version in MIDA's April 24 packet, which still had blanks. The signed version may differ; Resolution 2026-08 allowed changes before signing.</p>
+</section>
+
+<section id="jobs"><h2 class="section-head">Jobs: who would actually be hired?</h2>
+<ul>
+<li><b>The promise:</b> Kevin O'Leary has cited 10,000 construction jobs and 2,000 permanent jobs (KUTV, TechRepublic).</li>
+<li><b>An outside estimate:</b> a University of Southern California analysis cited by TechRepublic put the permanent figure closer to 1,350.</li>
+<li><b>National research:</b> economists Dany Bahar and Greg Wright (Brookings) found about 100 to 200 local telecommunications and data processing jobs when a county gets its first data center. The Aspen Institute notes construction jobs are temporary and often filled by out-of-town crews.</li>
+<li><b>What the signed county agreement says:</b> each year, by July 1, the county gets a count of temporary construction employees and permanent employees. It does not ask where they live or whether they are contractors. The report "may be marked or otherwise identified as 'Confidential'" under the state records law (§5(i)). The agreement has no hiring, local resident or employment requirement.</li>
+<li><b>Where workers would stay:</b> housing is banned in the project area "except temporary housing for construction workers," and hotel rooms are capped at 150 (§5(b)–(c)).</li>
+<li><b>Not in any record we found:</b> how many jobs will go to people who already live in Box Elder County or Utah, how many to contractors, or how many to workers on temporary visas.</li>
+</ul>
+</section>
+
+<section id="schools"><h2 class="section-head">What Box Elder School District gets</h2>
+<p>On regular property, the school district gets its own levy. On the Stratos data centers and power plants, the 1.2% payment goes to MIDA. State law does not assign any share of that payment to a school district. MIDA <i>may</i> agree to pay a school district a portion (Utah Code 63H-1-502(5)).</p>
+<p>Neither Stratos agreement names a school district share. The county agreement says the county "may, but is not obligated to, coordinate with Box Elder School District" (§6(e)). Staff told the board the county "may be giving some of that to school district," and that the district gets its usual 25% only from manufacturing and other businesses that follow the normal split.</p>
+<ul class="ask-list">
+<li><strong>Box Elder School District board:</strong> If the project brings new families, who pays to educate their children? Does the district get enough to cover added enrollment?</li>
+<li><strong>Box Elder School District board:</strong> If a new school is needed, who pays for it? Could existing homeowners see a school tax increase while the developer gets its payback?</li>
+<li><strong>MIDA and the county:</strong> Was the school district's long-term cost studied before the vote?</li>
+</ul>
+</section>
+
+<section id="state"><h2 class="section-head">What the state gets</h2>
+<ul>
+<li>Half (or another share) of MIDA's 20%, under an agreement that "has not been negotiated yet." Staff said the state could use it for "energy … income tax reduction, whatever that may be."</li>
+<li>State sales tax. Staff said about $250 million a year from the first phase "even if they get the REDTIF," a state incentive that returns half.</li>
+<li>Utah's data center sales tax exemption (S.B. 114, 2020) set no jobs requirement, and its fiscal note listed the cost as "unknown" (from our earlier Transparency case file).</li>
+</ul>
+</section>
+
+<section id="open"><h2 class="section-head">What the records don't add up</h2>
+<p>We found no public record that does any of these:</p>
+<ul>
+<li><b>Totals the breaks:</b> the equipment reimbursement, the 0.273% reimbursement, the 80% payback, the REDTIF return and the sales tax exemption, in dollars.</li>
+<li><b>Prices the county's costs:</b> sheriff, EMS, fire, roads and snow removal for thousands of construction workers, compared with the promised $30 million.</li>
+<li><b>Re-checks the figures at today's size:</b> the $30 million and $108 million were described for 3 and 9 gigawatts. Later reporting describes 7.5 gigawatts on about 20,000 acres.</li>
+<li><b>Sets who checks the power price:</b> the energy tax depends on it, and the developer's side sells the power to itself.</li>
+<li><b>Estimates the school district's loss or gain</b> compared with regular property tax.</li>
+</ul>
+<p class="note">At the April 24 meeting, no board member asked a question about the money terms before voting (board audio, about 1:26:08–1:26:16).</p>
+</section>
+
+<section id="right"><h2 class="section-head">What went right (from the records)</h2>
+<ul>
+<li>State law required the county's consent, and the county gave it in a public vote on May 4, 2026.</li>
+<li>The county's minimum payments and the 80/20 terms are written in the agreements, not left to future promises.</li>
+<li>MIDA must report water and natural gas use to the county every quarter (county agreement §5(h)).</li>
+<li>Starting with 2026's S.B. 206, MIDA must disclose before tax increment deals and bonds, and report every year (see our <a href="who-decides-part-3-mida.html">Who Decides, Part 3</a>).</li>
+<li>Staff explained the money terms out loud, on the record, at a noticed public meeting.</li>
+</ul>
+</section>
+
+<section id="map"><h2 class="section-head">Map</h2>
+<div id="map"></div>
+<p class="note">Pins are approximate. The project area pin marks Hansel Valley, not exact parcel lines.</p>
+</section>
+
+<section id="people" class="up-connect"><h2>People connected to the record</h2><ul>
+<li><a href="dan-hemmert.html">Dan Hemmert</a><span>MIDA executive director since Aug. 1, 2026. He now runs the agreements his predecessor presented.</span></li>
+<li><a href="who-decides-part-3-mida.html">Sen. Jerry Stevenson</a><span>MIDA board member. Staff credited "Senator Stevenson's bill" for tools used in this deal.</span></li>
+<li><a href="who-decides-part-3-mida.html">Sen. Stuart Adams</a><span>MIDA board chair at the April 24 vote.</span></li>
+<li><a href="jefferson-moss.html">Jefferson Moss</a><span>Governor's Office of Economic Opportunity. Staff said the 80/20 split came out of talks with "Jefferson Moss's office," House and Senate leadership and the developer.</span></li>
+<li><a href="mida-hearing-fact-check.html">Paul Morris</a><span>MIDA executive director at the time. Signed the county agreement and explained the money terms.</span></li>
+</ul></section>
+
+<section id="statements"><h2 class="section-head">Public statements that need one more question</h2>
+<p>Each statement below was made publicly. Some are true as far as they go. The middle column shows what the signed agreements, state law or other records say. The last column is the follow-up the records point to.</p>
+<div class="tbl-wrap"><table class="money">
+<tr><th>Statement and who made it</th><th>What the records show</th><th>One more question</th></tr>
+<tr><td><b>"We get zero state money."</b><br><small>MIDA Executive Director Dan Hemmert, legislative hearing, Oct. 21, 2026 (captions)</small></td><td>MIDA's own 2023 presentation to the Legislature lists $71,194,600 in legislative appropriations for FY2022–2024.</td><td>Was that $71.2 million state money? Did MIDA get any in FY2026 or FY2027?</td></tr><tr><td><b>The State Auditor is auditing MIDA "right now."</b><br><small>Hemmert, Oct. 21 hearing</small></td><td>The State Auditor's MIDA page says the office "does not audit MIDA."</td><td>Is it a performance audit or a request for documents? Who asked for it?</td></tr><tr><td><b>All public infrastructure "will be paid for by the developer, not county taxpayers."</b><br><small>Governor's Stratos FAQ</small></td><td>The development agreement lets tax proceeds build public infrastructure and lets the developer ask MIDA for infrastructure districts that borrow against them (§13(a)(iv)). The county agreement says the 1.2% payments "will be used to construct the public infrastructure."</td><td>Is the money building the infrastructure tax money that would otherwise go to the public? How much of it?</td></tr><tr><td><b>MIDA's projects don't add debt to state or local balance sheets.</b><br><small>MIDA spokesperson, Salt Lake Tribune, Dec. 4, 2026</small></td><td>Infrastructure districts that MIDA creates can issue bonds repaid from taxes and assessments in the project area.</td><td>Who repays district bonds, and who carries the risk if the project stops?</td></tr><tr><td><b>It is "stand-alone power that will not add pressure to the grid."</b><br><small>Governor's FAQ</small></td><td>At the April 24 board meeting, staff said the project would make all its power on site, "with probably additional power that can be sold back on the grid." O'Leary Digital has said some power would go into Utah's grid at full build.</td><td>If power will be sold to the grid, the project connects to it. Who pays for that connection, and who regulates the sale?</td></tr><tr><td><b>Cooling water is used "only for the initial fill and minor maintenance."</b><br><small>Governor's FAQ (closed-loop answer)</small></td><td>The developers seek water rights for more than 13,000 acre-feet; the Bar H change application sought about 1,900 acre-feet; developers and state officials said the cooling system would be flushed and discharged.</td><td>Why does a closed loop need water rights this large? How much is for power plants, flushing, housing and fire flow?</td></tr><tr><td><b>The project creates "a net benefit to the Great Salt Lake watershed."</b><br><small>Governor's FAQ</small></td><td>No enforceable water cap or Great Salt Lake delivery requirement was found in the agreements we read. Conservation groups protested the water application as hydrologically connected to the lake.</td><td>Where is the net benefit written, and who enforces it?</td></tr><tr><td><b>The developer "has committed" to about 2,000 permanent jobs for county residents.</b><br><small>Governor's FAQ</small></td><td>Neither agreement we read has a jobs number, a local-resident requirement or a clawback. The yearly employee count may be marked confidential.</td><td>Where is that commitment written, and what happens if it isn't met?</td></tr><tr><td><b>Most of the acreage "will remain as open space."</b><br><small>Governor's FAQ</small></td><td>We found no open-space requirement in the plan, standards or agreements we read.</td><td>How many acres are protected in writing, and for how long?</td></tr><tr><td><b>The review committee will be "largely represented by Box Elder County expert staff and a local landowner."</b><br><small>Governor's FAQ</small></td><td>The county agreement: eight members, chaired by the MIDA director; the county recommends, the MIDA board appoints, and members "serve at the pleasure of the MIDA Board."</td><td>Who can remove committee members, and has a MIDA review committee ever turned down a developer?</td></tr><tr><td><b>Stratos was done "at the direct request of the federal military leadership."</b><br><small>Hemmert, Oct. 21 hearing; Governor's FAQ</small></td><td>The development agreement says the developer "brought the Development Project to MIDA" and "contracted with all of the landowners."</td><td>Which came first: the Air Force request or the developer's land contracts? Is the request in writing?</td></tr><tr><td><b>The county could have voted no.</b><br><small>Hemmert, Oct. 21 hearing</small></td><td>True before May 4. After it, consent is irrevocable (Utah Code 63H-1-401(3)(b)), and the county agreement has no exit clause.</td><td>Can the county say no to anything now?</td></tr><tr><td><b>The public can comment during state permitting.</b><br><small>Governor's FAQ</small></td><td>The land use decisions (plan, standards, agreements) were made April 24 at a meeting staff called "not a public hearing," noticed about a day and a half ahead.</td><td>Where could residents comment on the land use decision itself, before it was made?</td></tr><tr><td><b>MIDA is "paused" on Stratos.</b><br><small>MIDA spokesperson, July 2026</small></td><td>The same month, O'Leary said design was "full steam ahead." No board vote to pause was found.</td><td>What exactly is paused, and by what vote?</td></tr><tr><td><b>O'Leary agreed to cut the project to about 20,000 acres.</b><br><small>Senate President Adams and O'Leary, June 4, 2026</small></td><td>No amended plan, standards or agreement was found.</td><td>Is the 40,000-acre area still legally in place? Who can enforce the cut?</td></tr><tr><td><b>"There is a lot of misinformation out there."</b><br><small>Sen. Jerry Stevenson, MIDA board, June 26, 2026</small></td><td>No specific statement was named.</td><td>Which statements are wrong, and which records show it?</td></tr><tr><td><b>Different accounts of when leaders first heard of the project</b><br><small>Speaker Schultz: "blindsided" in April and "rumors in February"; O'Leary: met Cox, Schultz and Adams in late 2025</small></td><td>The accounts give different times. No record we found settles it.</td><td>On what date did each official first hear of the project, and from whom?</td></tr>
+</table></div>
+<p class="note">Hearing quotes are from official auto-captions; April 24 quotes from a machine transcript of the official audio. Agreement terms from MIDA's April 24 packet and the county's signed copy.</p>
+</section>
+
+<section id="playbook"><h2 class="section-head">If they answer this way, ask this next</h2>
+<p>Each opening question below is followed by likely answers and the follow-up that asks for a record. These are possible answers, not things any board member has said.</p>
+<details class="gl" open><summary>1. Is this a military requirement?</summary>
+<p><b>Ask:</b> What specific military need does Stratos fill, and is it in writing?</p>
+<p><b>If "It's critical to national security":</b> Which military office identified the need, on what date, and is there a signed agreement? Did the military pick this location and size, or did the developer?</p>
+<p><b>If "That's classified":</b> Without revealing details, does a binding military commitment exist? Has every voting board member seen it?</p>
+<p><b>Then:</b> If the military never buys any computing capacity, does the developer keep every benefit? (Board audio: a speaker said the data center doesn't have to "physically tie and bring energy to the base.")</p></details>
+<details class="gl"><summary>2. What is the developer actually committed to?</summary>
+<p><b>Ask:</b> How much money is committed in writing?</p>
+<p><b>If "billions":</b> Committed or projected? The agreement says "hundreds of millions" for Phase 1 (§3(h)(i)). How much has been spent?</p>
+<p><b>If "proprietary":</b> Did MIDA verify the developer's finances before voting? Who did it?</p>
+<p><b>Then:</b> Is anyone personally liable if the LLC doesn't perform? We found no personal guarantee.</p></details>
+<details class="gl"><summary>3. "No cost to taxpayers"</summary>
+<p><b>Ask:</b> Does that include roads, police, ambulance, fire, water, sewer and state oversight, and the 80% payback?</p>
+<p><b>If "It pays for itself":</b> In what year, using whose projections? Was a worst-case scenario studied?</p>
+<p><b>Then:</b> Which signed document protects the county if costs run past the $16.2 million?</p></details>
+<details class="gl"><summary>4. The 80% payback</summary>
+<p><b>Ask:</b> Who proposed 80%, and were lower numbers considered?</p>
+<p><b>If "Without it the project wouldn't come":</b> Is that in writing? Which other states made offers, and did anyone verify them? (Staff cited "a very competitive environment with other states.")</p>
+<p><b>Then:</b> What is the most the developer can receive over 30 years, and where is that limit written?</p></details>
+<details class="gl"><summary>5. Why MIDA instead of the county?</summary>
+<p><b>If "The county agreed":</b> What did the county have in hand when it agreed? Commissioners said they got details at the "last hour." Can the county withdraw now? (The signed agreement has no withdrawal clause.)</p>
+<p><b>Then:</b> What could residents have done under normal county zoning that they can't do now?</p></details>
+<details class="gl"><summary>6. Conflicts of interest</summary>
+<p><b>If "Everyone filed disclosures":</b> Annual forms or Stratos-specific ones? Who reviewed them?</p>
+<p><b>Then:</b> Will each board member publish a Stratos-specific disclosure and keep it updated?</p></details>
+<details class="gl"><summary>7. The laws behind it</summary>
+<p><b>If "The laws help all businesses":</b> Who asked for them and who wrote the first draft? When did state officials first talk with the developer's team? (Staff said the governor's economic office referred Stratos to MIDA in January 2026.)</p>
+<p><b>Then:</b> Could Stratos be built under the laws of five years ago? If not, which changes made it possible?</p></details>
+<details class="gl" open><summary>8. Jobs: how many will be people who already live here?</summary>
+<p><b>Ask:</b> Of the 2,000 permanent jobs announced, how many will be full-time employees who already live in Box Elder County or Utah, not contractors, visa holders or crews who travel from one data center to the next?</p>
+<p><b>If they give a large number:</b> How many are construction, how many permanent? How many are direct employees of the operator, and how many work for contractors? How many are expected to be filled by current Utah residents? Is any of that written in an agreement?</p>
+<p><b>If "We'll hire locally":</b> Where is that written? Other states write it into their deals: New Mexico's Project Jupiter agreement requires a set number of permanent jobs and a hiring preference for county residents. Stratos's agreements have neither.</p>
+<p><b>If "The numbers will be reported":</b> The county agreement's yearly report counts temporary and permanent employees only, not where they live, and the report "may be marked … Confidential." Will it be made public?</p>
+<p><b>Then:</b> If few local residents are hired, does the developer still get the full 80% payback? (We found no jobs term or clawback.)</p></details>
+<details class="gl"><summary>9. If the developer sells</summary>
+<p><b>If "The agreement runs with the land":</b> MIDA can't unreasonably refuse a buyer with "financial wherewithal." Who decides that? Do sales to affiliates or lenders need any public approval?</p>
+<p><b>Then:</b> Could the rights be sold at a profit before any public benefit is delivered?</p></details>
+<details class="gl"><summary>10. Each board member</summary>
+<p><b>Ask:</b> What did you personally review before voting?</p>
+<p><b>If "We relied on staff and experts":</b> Which experts, who hired and paid them, and were any independent of MIDA and the developer?</p>
+<p><b>Then:</b> Knowing what you know now, would you vote the same way on the same terms?</p></details>
+<div class="tbl-wrap"><table class="money">
+<tr><th>If they say…</th><th>Ask…</th></tr>
+<tr><td>We anticipate…</td><td>Is that a projection or an obligation?</td></tr>
+<tr><td>We're committed to…</td><td>Where is that written, and who enforces it?</td></tr>
+<tr><td>The experts tell us…</td><td>Which experts, and who paid them?</td></tr>
+<tr><td>That's confidential…</td><td>Under which law?</td></tr>
+<tr><td>We followed the law…</td><td>Which section allows it?</td></tr>
+<tr><td>It will be handled later…</td><td>Why approve it before that was settled?</td></tr>
+<tr><td>That's another agency's job…</td><td>Which agency and which official?</td></tr>
+<tr><td>I don't recall…</td><td>Will you provide the records?</td></tr>
+</table></div>
+<div class="callout"><strong>The question to save for last:</strong> If your only job had been to protect Utah taxpayers and residents, with no duty to promote this project, what more would you have required before approving it? Then: why wasn't that included before you voted?</div>
+<div class="callout"><strong>The biggest money question:</strong> At what point does this project stop needing public resources and start leaving more money than it costs for the people who already live here? What guarantees that date, and who pays if it never comes?</div>
+<div class="callout"><strong>Three questions to leave with answers to:</strong> What does Utah have in writing that the developer can't walk away from? Who gets paid even if no data center ever operates? MIDA promotes the project, negotiates its incentives, controls its land use and receives revenue from it; who oversees MIDA?</div>
+<p><b>Keep four columns for every answer:</b> <i>Documented</i> (backed by a public record), <i>Stated</i> (an official's answer, not yet checked), <i>Unanswered</i>, and <i>Contradicted</i> (doesn't match a record). A refusal to answer is not proof of anything; it marks where more reporting is needed.</p>
+<p><b>The same yes / no / unknown sheet for every board member:</b> I read the whole development agreement before voting. I saw an independent financial risk review. I know who owns the development company. I verified the developer's committed money. I saw written military requirements. I know the most the developer can receive. I know who pays for abandoned infrastructure. I know which promises are enforceable. I know who can suspend or end the project. I will release the records behind my answers.</p>
+</section>
+
+<section id="bank"><h2 class="section-head">The full question bank: 29 topics</h2>
+<p>Each topic shows what the records say so far, the question to ask, the follow-up for each likely answer, and a closing question. Tap a topic to open it. Possible answers are examples, not statements anyone has made.</p>
+<details class="gl"><summary>1. Who started it, and why MIDA</summary>
+<p><b>What the records show:</b> Utah developer Austin Pritchett approached landowners in late 2025 and Jason Chaffetz connected him with Kevin O&#x27;Leary (The Verge; KSL). A strategist emailed Gov. Cox&#x27;s office for O&#x27;Leary on Dec. 16, 2025. O&#x27;Leary met Cox on Jan. 8, 2026; the planning document for that meeting was withheld. The state economic office referred Stratos to MIDA in January &quot;after recognizing the military use.&quot; No record says who first suggested MIDA.</p>
+<p><b>Ask:</b> Who first suggested MIDA, and on what date?</p>
+<p><b>If they say "The economic office saw a military use":</b> What use, in writing? Was it before or after the developer had land under contract?</p>
+<p><b>If they say "The developer asked for MIDA":</b> Who on the developer&#x27;s side, and whom did they contact?</p>
+<p><b>If they say "Only MIDA could do it":</b> Which tools did the county lack that the deal needed? Name them.</p>
+<p><b>Then:</b> Will the governor&#x27;s office release the Jan. 8 planning document?</p>
+</details>
+<details class="gl"><summary>2. Is it a military requirement?</summary>
+<p><b>What the records show:</b> The governor&#x27;s FAQ says the Undersecretary of the Air Force asked MIDA to find locations. At the April 24 meeting, a speaker said the data center need not &quot;physically tie and bring energy to the base.&quot; The development agreement says the developer &quot;brought the Development Project to MIDA.&quot;</p>
+<p><b>Ask:</b> Is the Air Force request in writing, and what is its date?</p>
+<p><b>If they say "It&#x27;s national security":</b> Which office, what date, and is there a signed agreement? Did the military choose this site and size?</p>
+<p><b>If they say "It&#x27;s classified":</b> Does a binding commitment exist? Has every board member seen it?</p>
+<p><b>If they say "It was a verbal request":</b> Is a verbal request enough to replace local land use control for 30 to 50 years?</p>
+<p><b>Then:</b> If the military buys no computing capacity, does the developer keep every benefit?</p>
+</details>
+<details class="gl"><summary>3. The 80% payback and the total cost</summary>
+<p><b>What the records show:</b> Development agreement §13(a): a 1.2% payment to MIDA; all of it reimbursed on data center equipment; 0.273% reimbursed on land and buildings; 80% of the rest paid to the developer. Of $100 billed on land and buildings, $15.45 stays (our math). No record totals the breaks.</p>
+<p><b>Ask:</b> What is the 30-year dollar total of all the breaks?</p>
+<p><b>If they say "It&#x27;s a standard incentive":</b> Standard by what benchmark? Who proposed 80%? Were lower numbers considered?</p>
+<p><b>If they say "We needed it to compete":</b> Which states made offers? Are they in writing, and did anyone check them?</p>
+<p><b>If they say "We can&#x27;t predict that":</b> Then what evidence did the board have that the deal was a good one?</p>
+<p><b>Then:</b> Where in the agreement is the most the developer can receive?</p>
+</details>
+<details class="gl"><summary>4. Box Elder County&#x27;s money and the gap</summary>
+<p><b>What the records show:</b> The county asked for $16.2 million up front; it got three $5.4 million payments starting after the first building permit (Salt Lake Tribune; county agreement §6(e)). The county attorney expected no meaningful revenue for about three years. The written floor is $10,000 a megawatt a year; $30 million and $108 million are &quot;only estimates&quot; (§6(b)).</p>
+<p><b>Ask:</b> Who pays the county&#x27;s costs before the first building permit?</p>
+<p><b>If they say "The developer":</b> Show the accounting of costs so far and what has been reimbursed.</p>
+<p><b>If they say "$16.2 million covers it":</b> What if construction takes five years, or stops partway?</p>
+<p><b>If they say "The county gets $30 million":</b> How much is left after police, ambulance, fire and roads?</p>
+<p><b>Then:</b> In what year do people who already live here come out ahead, and who pays if that year never comes?</p>
+</details>
+<details class="gl"><summary>5. The school district</summary>
+<p><b>What the records show:</b> The 1.2% payment goes to MIDA; state law gives a school district no share (Utah Code 63H-1-501(4)). MIDA &quot;may&quot; agree to pay one (502(5)). The county &quot;may, but is not obligated to&quot; share with the district (county agreement §6(d)).</p>
+<p><b>Ask:</b> What does Box Elder School District get from the data centers and power plants?</p>
+<p><b>If they say "The county can share":</b> Is any amount required? Has anyone asked MIDA for a 502(5) agreement?</p>
+<p><b>If they say "The district gets its usual 25%":</b> Staff told the board the 25% applies to manufacturing and other businesses, not data centers or power plants. Is that right?</p>
+<p><b>Then:</b> If new families come, who pays for classrooms, and could homeowners&#x27; school taxes rise?</p>
+</details>
+<details class="gl"><summary>6. The state&#x27;s share</summary>
+<p><b>What the records show:</b> MIDA&#x27;s 20% is to be split with the state; that agreement &quot;has not been negotiated yet.&quot; Staff estimated about $49 million a year to MIDA &quot;for military purposes&quot; at full build if split evenly (April 24 audio).</p>
+<p><b>Ask:</b> Who will negotiate the state&#x27;s share, and will it be public?</p>
+<p><b>If they say "Later":</b> Why approve the project before the split was set?</p>
+<p><b>Then:</b> Which military projects would the $49 million pay for, and who decides?</p>
+</details>
+<details class="gl"><summary>7. Who owns the developer</summary>
+<p><b>What the records show:</b> O&#x27;Leary Digital Utah Development Company, LLC is the master developer. West GenCo LLC was formed in Wyoming on Oct. 27, 2025 (state filing).</p>
+<p><b>Ask:</b> Who are the owners, investors and lenders behind each company?</p>
+<p><b>If they say "That&#x27;s proprietary":</b> Did MIDA check the developer&#x27;s finances before voting? Who did it? Will you release a redacted copy?</p>
+<p><b>If they say "O&#x27;Leary is backing it":</b> How much of his own money is committed in writing? The agreement says &quot;hundreds of millions&quot; for Phase 1.</p>
+<p><b>Then:</b> Is anyone personally responsible if the company doesn&#x27;t perform? We found no personal guarantee.</p>
+</details>
+<details class="gl"><summary>8. Selling the rights, and lenders</summary>
+<p><b>What the records show:</b> §16: rights can be assigned with MIDA&#x27;s acceptance, &quot;not unreasonably withheld,&quot; for a buyer with &quot;financial wherewithal&quot;; transfers to affiliates, joint ventures and lenders don&#x27;t count. §18: lenders get notice, 90 extra days to fix a default, and a new agreement if it ends.</p>
+<p><b>Ask:</b> Who decides what &quot;financial wherewithal&quot; means?</p>
+<p><b>If they say "MIDA&#x27;s director":</b> Is there a board vote or public notice?</p>
+<p><b>If they say "It runs with the land":</b> Can the company&#x27;s ownership change with no MIDA approval at all?</p>
+<p><b>Then:</b> Could the rights be sold at a profit before any public benefit is delivered?</p>
+</details>
+<details class="gl"><summary>9. Can anyone end it?</summary>
+<p><b>What the records show:</b> §15: 60 days to fix a default; the only remedy is a lawsuit to enforce; &quot;Neither Party shall have a right to terminate.&quot; The county agreement runs 50 years with no exit, and mediation comes first.</p>
+<p><b>Ask:</b> If the developer misses its 5-year, 3-gigawatt deadline (§4(b)), what happens?</p>
+<p><b>If they say "We&#x27;d enforce it":</b> Only in court? What does the public get if a court can&#x27;t make them build?</p>
+<p><b>If they say "It would lapse":</b> Which clause says that?</p>
+<p><b>Then:</b> What does Utah have in writing that the developer can&#x27;t walk away from?</p>
+</details>
+<details class="gl"><summary>10. The cut to about 20,000 acres</summary>
+<p><b>What the records show:</b> After a letter from Senate President Adams, O&#x27;Leary agreed on June 4, 2026 to cut more than 20,000 acres. We found no amended plan, standards or agreement.</p>
+<p><b>Ask:</b> Has the project area plan been amended? If not, is the 40,000-acre area still in place legally?</p>
+<p><b>If they say "It&#x27;s a commitment":</b> In writing? Signed by whom? Who can enforce it?</p>
+<p><b>If they say "An amendment is coming":</b> When, with public notice and a county vote?</p>
+<p><b>Then:</b> Were the county&#x27;s estimates and the energy tax recalculated for the smaller size?</p>
+</details>
+<details class="gl"><summary>11. Changes after the vote</summary>
+<p><b>What the records show:</b> Resolution 2026-08 let the executive director make changes he &quot;deems necessary or appropriate&quot; before signing. The April 24 draft listed the energy tax as &quot;.05%&quot;; the signed county copy says 0.5%.</p>
+<p><b>Ask:</b> What changed between the April 24 drafts and the signed agreements?</p>
+<p><b>If they say "Minor fixes":</b> Will you release a side-by-side comparison?</p>
+<p><b>If they say "Nothing":</b> Then why does the draft say .05% and the signed copy 0.5%?</p>
+</details>
+<details class="gl"><summary>12. County consent and timing</summary>
+<p><b>What the records show:</b> MIDA adopted the plan Friday morning, April 24; a county meeting was set for 5 p.m. that day; the vote was postponed and consent came May 4. The plan text says the county approved April 26, a Sunday. Consent can&#x27;t be withdrawn (63H-1-401(3)(b)).</p>
+<p><b>Ask:</b> Why did a 30-year project need county consent within hours?</p>
+<p><b>If they say "Competition with other states":</b> Which states? In writing?</p>
+<p><b>If they say "The county agreed to the schedule":</b> Did the county have independent financial and legal review? Its outside attorneys described &quot;furious negotiations&quot; over less than two weeks.</p>
+<p><b>Then:</b> Why does the plan say April 26?</p>
+</details>
+<details class="gl"><summary>13. Notice and public input</summary>
+<p><b>What the records show:</b> The April 24 meeting was noticed about a day and a half ahead. The March 25 county meeting with MIDA had no public notice; one expert called it a likely open meetings violation (Salt Lake Tribune). On March 26, two commissioners and MIDA staff met at a landowner&#x27;s property (FOX 13).</p>
+<p><b>Ask:</b> Why weren&#x27;t residents told before March 25?</p>
+<p><b>If they say "They were early talks":</b> Then why did MIDA staff meet two commissioners at a landowner&#x27;s property the next day?</p>
+<p><b>Then:</b> Name one change made because of public comment.</p>
+</details>
+<details class="gl"><summary>14. Can residents ever vote?</summary>
+<p><b>What the records show:</b> The county attorney ruled May 28 that the approvals were administrative and can&#x27;t be referred to voters. The referendum group appealed (1st District Court, pending). Alliance for a Better Utah sued MIDA, Adams, Stevenson and the county (3rd District Court, June 3); the county and O&#x27;Leary Digital asked to dismiss.</p>
+<p><b>Ask:</b> If residents can&#x27;t vote and the county can&#x27;t withdraw, what say do residents have for the next 30 to 50 years?</p>
+<p><b>If they say "They elect the commissioners":</b> What can commissioners change after consent?</p>
+<p><b>Then:</b> Would MIDA support a law requiring a local vote before a new project area?</p>
+</details>
+<details class="gl"><summary>15. Conflicts and who gets paid either way</summary>
+<p><b>What the records show:</b> KSL reported Chaffetz is &quot;poised to profit&quot; from helping start the project. Lobbyist Casey Hill registered for O&#x27;Leary Ventures May 4 to June 11, 2026 (state lobbyist register). Speaker Schultz&#x27;s companies own more than 25,000 acres a few to 15 miles away (KSL); he said he was &quot;blindsided&quot; and that a land swap is in progress.</p>
+<p><b>Ask:</b> Who gets paid whether or not a data center ever runs: landowners, consultants, lobbyists or brokers?</p>
+<p><b>If they say "Everyone disclosed":</b> Annual forms or Stratos-specific ones? Who reviewed them?</p>
+<p><b>If they say "There were no conflicts":</b> Who decided that, and is it in writing?</p>
+<p><b>Then:</b> Will each board member publish a Stratos-specific disclosure?</p>
+</details>
+<details class="gl"><summary>16. The laws behind it</summary>
+<p><b>What the records show:</b> S.B. 169 (2024), S.B. 316 (2025), S.B. 132 (2025) and H.B. 60 (2026). Staff credited &quot;Senator Stevenson&#x27;s bill.&quot; H.B. 507 (2026) bans certain large-load infrastructure incentives starting May 6, 2027, with exceptions for earlier agreements.</p>
+<p><b>Ask:</b> Did anyone on the developer&#x27;s side discuss these bills before they passed?</p>
+<p><b>If they say "They help all businesses":</b> Who asked for them, and who wrote the first draft?</p>
+<p><b>If they say "The laws came first":</b> Before the public announcement, or before the first private talks?</p>
+<p><b>Then:</b> Does Stratos fall under an H.B. 507 exception? Could it be built under the laws of five years ago?</p>
+</details>
+<details class="gl"><summary>17. Water</summary>
+<p><b>What the records show:</b> The developers seek rights to more than 13,000 acre-feet; the Bar H water right change was refiled in October and protested. New wells are banned in the project area, but the standards plan for wells. A &quot;net benefit&quot; to the Great Salt Lake is claimed. Proof of water rights isn&#x27;t needed for master plan approval.</p>
+<p><b>Ask:</b> What is the most water the whole project can use, written and enforceable?</p>
+<p><b>If they say "It&#x27;s a closed loop":</b> Including the power plants, construction, flushing, housing and fire flow?</p>
+<p><b>If they say "Less than ranching used":</b> How much did the ranch actually consume versus return to the watershed, and who checked?</p>
+<p><b>If they say "It&#x27;s a net benefit":</b> Where is that written, and who enforces it?</p>
+<p><b>Then:</b> In a drought, who gets cut first, and who can order the project to cut back?</p>
+</details>
+<details class="gl"><summary>18. Power and gas</summary>
+<p><b>What the records show:</b> Staff said power comes &quot;100%&quot; from the Ruby Pipeline, and the board was told there would &quot;probably&quot; be power &quot;sold back on the grid&quot; (April 24 audio). The Public Service Commission is studying large new gas users.</p>
+<p><b>Ask:</b> Is &quot;off-grid&quot; written into the agreement?</p>
+<p><b>If they say "They&#x27;ll make their own power":</b> What if they connect to the grid later? Who pays for transmission?</p>
+<p><b>If they say "They&#x27;ll sell power to the grid":</b> Who regulates that sale and its price?</p>
+<p><b>Then:</b> Has anyone studied the effect on Utah household gas prices?</p>
+</details>
+<details class="gl"><summary>19. Air</summary>
+<p><b>What the records show:</b> No Notice of Intent has been filed with the Division of Air Quality; a year of background monitoring is required first. Outside estimates (NRDC, Utah Clean Energy) assume 9 gigawatts.</p>
+<p><b>Ask:</b> If the air permit is denied or scaled down, what happens to the 30-year agreement?</p>
+</details>
+<details class="gl"><summary>20. Heat, weather and crops</summary>
+<p><b>What the records show:</b> Utah State University scientists published heat estimates. We found no study on storms or crops. The developer&#x27;s own hydrologist couldn&#x27;t finish fieldwork in July 2026 because of heat (water right filing).</p>
+<p><b>Ask:</b> Has anyone studied what the heat would do to weather, neighbors&#x27; crops and rangeland?</p>
+<p><b>If they say "The estimates are wrong":</b> Then where is the developer&#x27;s own heat study?</p>
+<p><b>Then:</b> Who pays neighbors if their yields drop?</p>
+</details>
+<details class="gl"><summary>21. Earthquakes</summary>
+<p><b>What the records show:</b> The site is near the epicenter of the 1934 Hansel Valley earthquake, Utah&#x27;s largest recorded; a 3.1 quake hit about 2.5 miles away in May 2026. No seismic study was found.</p>
+<p><b>Ask:</b> Was a seismic study done, including the effect of pumping groundwater?</p>
+</details>
+<details class="gl"><summary>22. Workers on site</summary>
+<p><b>What the records show:</b> The water right filing plans for 4,850 workers. Temporary worker housing and RV parks are allowed. Utah has no heat standard. New wells are banned, and a sewer system would have to be built. The county supplies police, ambulance and fire.</p>
+<p><b>Ask:</b> Where would workers get drinking water, and where does sewage go before those systems exist?</p>
+<p><b>If they say "The developer handles it":</b> Where is that written, and who inspects it?</p>
+<p><b>Then:</b> How far is the nearest ER, and what is the ambulance time to Hansel Valley?</p>
+</details>
+<details class="gl"><summary>23. Jobs</summary>
+<p><b>What the records show:</b> O&#x27;Leary cited 10,000 construction and 2,000 permanent jobs; an outside estimate is about 1,350. The yearly employee report gives counts only and may be marked confidential. No hiring, local resident or clawback term was found.</p>
+<p><b>Ask:</b> How many will be full-time employees who already live in Box Elder County or Utah, not contractors, temporary visa holders or traveling crews?</p>
+<p><b>If they say "A large number":</b> How many are construction and how many permanent? Direct or contractor? Is it in writing?</p>
+<p><b>If they say "We&#x27;ll hire locally":</b> Where is that written? New Mexico&#x27;s Project Jupiter agreement includes a county-resident hiring preference.</p>
+<p><b>Then:</b> If few residents are hired, does the developer still get the full 80%?</p>
+</details>
+<details class="gl"><summary>24. Fire</summary>
+<p><b>What the records show:</b> Fire service stays with the county. Energy plants need 8,000 to 12,000 gallons of water a minute for fire flow (standards §7.02). New wells are banned.</p>
+<p><b>Ask:</b> Who fights a gas-plant fire in sagebrush, with what water and equipment, and who pays?</p>
+</details>
+<details class="gl"><summary>25. If it fails</summary>
+<p><b>What the records show:</b> No decommissioning or cleanup bond was found. Staff said equipment is replaced every one to three years. The buildings never get a certificate of occupancy.</p>
+<p><b>Ask:</b> Who removes abandoned plants and buildings, and who pays any district debt?</p>
+<p><b>If they say "The developer":</b> Where is the bond?</p>
+<p><b>Then:</b> If the project stops partway, does any public money or district debt remain?</p>
+</details>
+<details class="gl"><summary>26. Records and secrecy</summary>
+<p><b>What the records show:</b> The Jan. 8 planning document was withheld. Yearly employee counts may be marked confidential. The quarterly water and gas reports are not stated to be public. Under a 2021 law, MIDA hears records appeals on its own board.</p>
+<p><b>Ask:</b> What will the public be allowed to see each year?</p>
+<p><b>If they say "It&#x27;s confidential":</b> Under which section of law?</p>
+</details>
+<details class="gl"><summary>27. Who checks MIDA</summary>
+<p><b>What the records show:</b> The State Auditor&#x27;s office &quot;does not audit MIDA&quot;; the Auditor has asked MIDA to show a &quot;measurable public benefit.&quot; The review committee is chaired by the MIDA director, and its members serve at the MIDA board&#x27;s pleasure. The governor&#x27;s FAQ says it will be &quot;largely represented by Box Elder County expert staff and a local landowner.&quot;</p>
+<p><b>Ask:</b> MIDA promotes the project, negotiates its incentives, controls land use, collects revenue and approves changes. Who checks MIDA?</p>
+<p><b>If they say "The review committee":</b> Who appoints and can remove its members? Has it ever turned down a developer?</p>
+<p><b>If they say "The Legislature":</b> Which committee, and when did it last review Stratos?</p>
+<p><b>Then:</b> What is MIDA&#x27;s written measure of public benefit for Stratos?</p>
+</details>
+<details class="gl"><summary>28. The board in January</summary>
+<p><b>What the records show:</b> Adams lost his primary; Stevenson did not run again; Froerer leaves the Weber County Commission, which opens his seat under 63H-1-302(4)(c). Members serve at the pleasure of whoever appointed them.</p>
+<p><b>Ask:</b> For members leaving: What did you review? Who first brought Stratos to you? Will you stay on MIDA&#x27;s board?</p>
+<p><b>Then:</b> For the governor, the Senate president and the House speaker: Who will you appoint, and will they review the signed agreements before any Stratos vote?</p>
+</details>
+<details class="gl"><summary>29. Every board member</summary>
+<p><b>What the records show:</b> Yes / No / Unknown: I read the whole agreement; saw an independent risk review; know who owns the developer; verified its committed money; saw a written military requirement; know the most the developer can receive; know who pays for abandoned infrastructure; know which promises are enforceable; know who can suspend or end the project; will release the records behind my answers.</p>
+<p><b>Ask:</b> If your only job were protecting Utah taxpayers and residents, what more would you have required?</p>
+<p><b>Then:</b> Why wasn&#x27;t that included before you voted?</p>
+</details>
+<p class="note">For every answer, write down which kind it is: <i>Documented</i> (backed by a public record), <i>Stated</i> (an official's answer, not yet checked), <i>Unanswered</i>, or <i>Contradicted</i> (doesn't match a record).</p></section>
+
+<section id="checks"><h2 class="section-head">Three checks: the auditor, the Legislature, and the public as a whole</h2>
+<h3>The auditor's look</h3>
+<ul>
+<li>The State Auditor's office says it "does not audit MIDA." MIDA hires its own independent financial auditor each year (State Auditor MIDA page).</li>
+<li>After lawmakers pressed MIDA in December 2026 on a separate $450 million Deer Valley bond, State Auditor Tina Cannon called for more transparency about what is financed, who benefits, and what "measurable public benefit" justifies it (Salt Lake Tribune, Dec. 4, 2026).</li>
+<li>No record we found states a measurable public benefit for Stratos, or a dollar total for the public's side of the deal.</li>
+<li>Our earlier case file found the cost of Utah's data center sales tax exemption is listed as "unknown," and in July 2026 the State Auditor said Utah still has no system to calculate it.</li>
+</ul>
+<h3>The Legislature</h3>
+<ul>
+<li>Laws in this deal: the MIDA Act's 1.2% in-lieu payment (63H-1-501(4)); 2024's S.B. 169 (MIDA's tax authority); 2025's S.B. 316 (project revenue outside the project area); 2025's S.B. 132 (large energy users generating their own power); and 2026's H.B. 60 (state engineer's "public welfare" standard for water rights). Staff credited "Senator Stevenson's bill" for the tools used.</li>
+<li>2026's H.B. 507 defines certain public infrastructure payments that mainly serve a large power user as an incentive and bans them starting May 6, 2027, with exceptions for earlier agreements and certain authority arrangements (enrolled text). Whether Stratos falls under an exception has not been answered in any record we found.</li>
+<li>2026's S.B. 206 requires MIDA to disclose before tax increment deals and bonds and report every year.</li>
+<li>For 2027: Rep. Paul Cutler has proposed stripping data center tax breaks and banning "secret deals" with elected officials; he did not say whether it would apply to Stratos (Deseret News, Nov. 18, 2026). MIDA bill requests are filed by Sen. Brady Brammer and Rep. Casey Snider (see Who Decides, Part 3).</li>
+</ul>
+<div class="flow">
+  <div class="flow-row"><div class="fbox main"><div class="fh">MIDA's roles in Stratos</div></div></div>
+  <div class="arrow">↓</div>
+  <div class="flow-row three">
+    <div class="fbox"><div class="fh">Promotes</div>the project</div>
+    <div class="fbox"><div class="fh">Negotiates</div>the incentives</div>
+    <div class="fbox"><div class="fh">Controls</div>land use in the project area</div>
+  </div>
+  <div class="flow-row three" style="margin-top:14px">
+    <div class="fbox"><div class="fh">Receives</div>part of the revenue</div>
+    <div class="fbox"><div class="fh">Approves</div>changes through its director</div>
+    <div class="fbox co"><div class="fh">Question</div>Who checks MIDA?</div>
+  </div>
+  <p class="diagram-caption">From MIDA's April 24 resolutions and agreements, and Utah Code 63H-1-202 and 501</p>
+</div>
+<h3>The collective: transparency, financial accountability, environment</h3>
+<div class="tbl-wrap"><table class="money">
+<tr><th>Test</th><th>What the records show was done</th><th>What the records show was not done or is unknown</th></tr>
+<tr><td>Transparency</td><td>Public board meeting with audio, minutes and the full agreements posted; county consent in a public vote; signed county agreement posted on the county's website</td><td>April 24 meeting noticed about a day and a half ahead; commissioners said they got details at the "last hour"; changes allowed after the vote with no public comparison; yearly employee counts may be marked confidential; quarterly water and gas reports not stated to be public</td></tr>
+<tr><td>Financial accountability</td><td>Written county revenue floor ($10,000 per megawatt, never decreased); three $5.4 million upfront payments; terms written into signed agreements</td><td>No total of the incentives; no cost-of-services study found; no jobs term, clawback or personal guarantee found; no termination right; school district share not required</td></tr>
+<tr><td>Environment</td><td>State permits still required for air, water quality, drinking water and water rights; water reported quarterly to the county</td><td>No heat, earthquake, air or discharge study mentioned before the vote; air permit process not started; water right application under protest</td></tr>
+</table></div>
+</section>
+
+<section id="board"><h2 class="section-head">Who voted, who is leaving, and who picks the next members</h2>
+<p>MIDA's board has seven voting members. The governor appoints five, and the Senate president and House speaker appoint one each. Members "serve at the pleasure of" whoever appointed them and can be replaced "at any time" (Utah Code 63H-1-302).</p>
+<div class="tbl-wrap"><table class="money">
+<tr><th>Board member</th><th>Stratos role on April 24, 2026</th><th>What changes in January 2027</th></tr>
+<tr><td>Sen. Stuart Adams (chair)</td><td>Chaired the vote</td><td>Lost his June 2026 primary; leaves the Senate. State law does not say his MIDA seat ends when he leaves office; it continues until the appointing official replaces him</td></tr>
+<tr><td>Sen. Jerry Stevenson (vice chair)</td><td>Moved the development agreement and energy tax; seconded the standards</td><td>Did not seek reelection; leaves the Senate. Same rule as above</td></tr>
+<tr><td>Commissioner Gage Froerer</td><td>Moved the standards; seconded the development agreement, energy tax and county agreement</td><td>Leaves the Weber County Commission (he did not run in 2026 for his Seat A; see our June 23 primary coverage). Under 63H-1-302(4)(c), when a governor-appointed local official leaves office, "a vacancy on the board occurs," and the governor appoints another local official</td></tr>
+<tr><td>Gary Harter</td><td>Moved the plan</td><td>No change found</td></tr>
+<tr><td>Mayor Mark Shepherd</td><td>Moved the county agreement</td><td>No change found</td></tr>
+<tr><td>Mike Ostermiller</td><td>Voted aye</td><td>No change found</td></tr>
+<tr><td>Erik Rowland (Wasatch County Council)</td><td>Not yet on the board; replaced Karl McMillan, who was thanked April 24</td><td>No change found</td></tr>
+<tr><td>Jefferson Moss (non-voting)</td><td>Governor's economic office</td><td>Term runs to March 2027, then renews automatically until replaced</td></tr>
+</table></div>
+<p class="note">Motions from MIDA's approved April 24 minutes. Members from MIDA's 2026 minutes. The new Senate president in 2027 is Sen. Evan Vickers (see Who Decides, Part 3). We did not find which official appointed each legislator's seat.</p>
+<h3>Questions for members who are leaving</h3>
+<ul class="ask-list">
+<li><strong>Sen. Stuart Adams, Sen. Jerry Stevenson, Commissioner Gage Froerer:</strong> What did you review before voting on April 24, and did anyone outside MIDA and the developer check the numbers?</li>
+<li><strong>Same three:</strong> Who first brought Stratos to you, and when? Did you discuss any law change with the developer's team before the vote?</li>
+<li><strong>Same three:</strong> Will you remain on MIDA's board after you leave office? If so, as whose appointee?</li>
+<li><strong>Same three:</strong> Before you leave, will you publish a Stratos-specific conflict disclosure?</li>
+</ul>
+<h3>Questions for the officials who appoint the next members</h3>
+<ul class="ask-list">
+<li><strong>Gov. Spencer Cox:</strong> Who will fill the Weber County seat, and will that person review the Stratos agreements before taking any vote? You said the Stratos process "was not good." Will you replace or reappoint any of your five appointees?</li>
+<li><strong>Incoming Senate President Evan Vickers:</strong> Will you keep, replace or appoint a sitting legislator to the Senate's MIDA seat?</li>
+<li><strong>House Speaker:</strong> Who holds the House's MIDA seat, and will it change?</li>
+<li><strong>Any new board member:</strong> Will you ask to see the signed agreements, a total of the incentives and a cost study for Box Elder County before your first Stratos vote?</li>
+</ul>
+</section>
+
+<section id="dontshow"><h2 class="section-head">What the records don't show</h2>
+<ul>
+<li>The state's agreement for its share of MIDA's 20%.</li>
+<li>Any study of the county's cost to serve the project.</li>
+<li>The signed development agreement, and what the executive director changed after the vote.</li>
+<li>Who covers county costs before the first building permit.</li>
+<li>Whether the promised minimums were recalculated after the project was reported smaller.</li>
+</ul>
+</section>
+
+<section id="ask"><h2 class="section-head">Questions to ask, and who to ask</h2>
+<p class="grp">The money</p>
+<ul class="ask-list">
+<li><strong>MIDA board and Executive Director Dan Hemmert:</strong> What is the total dollar value of the breaks (equipment reimbursement, 0.273% reimbursement, 80% payback) over 30 years? Has MIDA calculated it?</li>
+<li><strong>MIDA:</strong> Who sets the price of power sold from the project's power plants to its data centers, and who audits it? The county's energy tax depends on it.</li>
+<li><strong>MIDA:</strong> The draft agreement listed the energy tax as ".05%" and the signed one says 0.5%. What else changed between the April 24 draft and the signed agreements? Will you release a comparison?</li>
+<li><strong>MIDA:</strong> Which projects would the "$49 million a year for military purposes" pay for, and who decides?</li>
+<li><strong>Box Elder County Commission:</strong> Did the county study what it will cost to serve thousands of construction workers before accepting the $30 million minimum?</li>
+<li><strong>Box Elder County Commission:</strong> Have the promised minimums been recalculated for the smaller project now reported?</li>
+<li><strong>Box Elder School District board:</strong> Has the district been told what it gives up on the data centers and power plants compared with regular property tax? Has it asked MIDA for an agreement under Utah Code 63H-1-502(5)?</li>
+<li><strong>Governor's Office of Economic Opportunity:</strong> Who will negotiate the state's share of MIDA's 20%, and will that agreement be public?</li>
+<li><strong>Your state legislators:</strong> Should a building that never gets a certificate of occupancy stay on the 1.2% payment forever? Should a school district share be required?</li>
+<li><strong>State Auditor:</strong> Can Utah measure the cost of the data center sales tax exemption yet?</li>
+</ul>
+<p class="grp">How it was approved</p>
+<ul class="ask-list">
+<li><strong>MIDA:</strong> The plan was adopted Friday morning, April 24, and the county was scheduled to consent at 5 p.m. that same day. Why did consent for a 30-year project need to happen in hours?</li>
+<li><strong>MIDA:</strong> The plan says the county approved its consent on April 26, a Sunday. The county voted May 4. Why does the plan show April 26?</li>
+<li><strong>Box Elder County Commission:</strong> The county agreement runs 50 years with no clause letting the county leave. Could commissioners change any term on May 4, or only vote yes or no?</li>
+<li><strong>MIDA:</strong> Did the board see any heat, earthquake, air, water discharge or gas price study before voting? None was mentioned at the meeting.</li>
+</ul>
+<p class="grp">The people who would work and live there</p>
+<ul class="ask-list">
+<li><strong>MIDA:</strong> The developer's own water right filing says its hydrologist couldn't revisit every site in July 2026 because of "high forecasted temperatures." Does any MIDA document require a heat illness plan for the 4,850 workers it plans for?</li>
+<li><strong>MIDA and the developer:</strong> Of the 2,000 permanent jobs, how many will be full-time employees who already live in Box Elder County or Utah, not contractors, temporary visa holders or traveling crews? Is any of that written down?</li>
+<li><strong>Box Elder County Commission:</strong> Will you make the yearly employee report public, and will you ask that it show where workers live and who employs them?</li>
+<li><strong>Utah Labor Commission (UOSH):</strong> Utah has no heat standard and one safety office, in Salt Lake City. Who checks this site in July?</li>
+<li><strong>MIDA:</strong> New water wells are banned in the project area. Where does drinking water for workers living on site come from?</li>
+<li><strong>MIDA:</strong> Where does sewage go before a sewer system exists? Will water and sewer be paid for with district bonds, and who carries that debt if the project stops?</li>
+<li><strong>Box Elder County:</strong> Fire and EMS stay with the county. Energy plants need 8,000 to 12,000 gallons of water a minute for fire flow. From where?</li>
+</ul>
+<p class="grp">The land and the lake</p>
+<ul class="ask-list">
+<li><strong>Utah Division of Water Rights:</strong> If the water right keeps Bar H Ranch's old priority date, who gets cut first in a drought: the data center or nearby users with newer rights?</li>
+<li><strong>Utah Division of Air Quality:</strong> When will background air monitoring start, and will its results be public?</li>
+<li><strong>Utah Division of Water Quality:</strong> What will be in the cooling water flushed into the environment, and how much each year?</li>
+<li><strong>Utah Geological Survey:</strong> Has anyone studied this site, near the 1934 Hansel Valley earthquake, including the effect of pumping groundwater?</li>
+<li><strong>MIDA:</strong> If the project fails or the technology goes out of date, who removes the power plants? Is there a bond to pay for it?</li>
+</ul>
+</section>
+
+<section><h2 class="section-head" id="updates">Updates since this was posted</h2>
+<ul class="tl"><li><b>Dec. 6, 2026</b>Page posted. Added the full 29-topic question bank. Origin timeline sources checked against originals. Added the signed county agreement (effective May 4, 2026), the $16.2 million request, contract terms, an answer playbook, three checks and diagrams. Agreement terms read from MIDA's April 24, 2026 board packet (text extraction). Board quotes from a machine transcript of the official audio; to be checked against the audio before posting.</li></ul>
+<p class="hs-updates">New updates will be added here with their dates. Earlier entries are not changed.</p>
+</section>
+
+<section><h2 class="section-head" id="related">Connected Hive work</h2>
+<div class="hs-cards">
+<a href="who-decides-part-3-mida.html"><b>Who Decides, Part 3: MIDA</b><span>Unelected Power: every MIDA bill, 2007–2026, graded</span></a>
+<a href="mida-hearing-fact-check.html"><b>MIDA at the Legislature</b><span>Unelected Power: 32 of MIDA's Oct. 21, 2026 statements, checked</span></a>
+<a href="https://weber-county-hive.github.io/public-lands/"><b>Hansel Valley series</b><span>Public Lands: the water right, the heat and the valley</span></a>
+<a href="dan-hemmert.html"><b>Dan Hemmert</b><span>Unelected Power: MIDA's executive director</span></a>
+</div>
+</section>
+
+<section><h2 class="section-head" id="words">Words to know</h2>
+<p>Tap a card to see what it means.</p>
+<div class="hs-flips">
+<button class="hs-flip" aria-expanded="false"><div class="ft">Letter of Completion</div><div class="fh">Tap to see</div><div class="fd">The paper MIDA issues for Stratos data centers and power plants instead of a certificate of occupancy. It keeps them on the 1.2% payment instead of regular property tax.</div></button>
+<button class="hs-flip" aria-expanded="false"><div class="ft">In-lieu payment</div><div class="fh">Tap to see</div><div class="fd">A payment made "in place of" a tax. Here it is 1.2% of taxable value, paid to MIDA.</div></button>
+<button class="hs-flip" aria-expanded="false"><div class="ft">Municipal energy tax (MET)</div><div class="fh">Tap to see</div><div class="fd">A tax on energy sold for use in an area. For Stratos it is the main way the county is paid.</div></button>
+<button class="hs-flip" aria-expanded="false"><div class="ft">Base taxable value</div><div class="fh">Tap to see</div><div class="fd">What the land was worth for tax purposes before the project. That value keeps paying regular property tax to all local taxing entities.</div></button>
+<button class="hs-flip" aria-expanded="false"><div class="ft">REDTIF</div><div class="fh">Tap to see</div><div class="fd">A state incentive that returns part of the new state taxes a project creates. Staff said it would return half of the state sales tax.</div></button>
+</div>
+</section>
+
+<section class="up-sources" id="sources"><h2>Sources</h2>
+<details><summary>Show all sources</summary><ul>
+<li><a href="https://www.utah.gov/pmn/files/1423607.pdf" target="_blank" rel="noopener">MIDA board packet, April 24, 2026</a>: Resolution 2026-06 (plan), 2026-07 (standards), 2026-08 (development agreement §§2, 4, 5(c), 6, 11(a), 13(a), 14(b)), Ordinance 2026-01, Resolution 2026-09 (county agreement §§4, 5, 6). Read by text extraction; Exhibit B not reached.</li>
+<li><a href="https://www.utah.gov/pmn/files/1424907.mp3" target="_blank" rel="noopener">MIDA board meeting audio, April 24, 2026</a> (money terms about 1:10–1:27). Quotes from a machine transcript, to be checked against the audio.</li>
+<li><a href="https://www.utah.gov/pmn/files/1455013.pdf" target="_blank" rel="noopener">MIDA approved minutes, April 24, 2026</a> (motions and votes)</li>
+<li><a href="https://www.utah.gov/pmn/sitemap/notice/1076001.html" target="_blank" rel="noopener">Box Elder County Commission special meeting notice, May 4, 2026</a> (Resolutions 26-11 and 26-12)</li>
+<li><a href="https://www.boxeldercountyut.gov/DocumentCenter/View/2189/" target="_blank" rel="noopener">Box Elder County–MIDA interlocal agreement (signed copy, county website)</a>: §§1, 4(a), 6(a)–(e), 7, 15, Exhibit B</li>
+<li><a href="https://www.sltrib.com/news/2026/05/11/utah-data-center-project-mida/" target="_blank" rel="noopener">Salt Lake Tribune, May 11, 2026</a> ($16.2 million request; three-year revenue gap)</li>
+<li><a href="https://www.sltrib.com/news/2026/05/14/utah-hyperscale-data-center/" target="_blank" rel="noopener">Salt Lake Tribune, May 14, 2026</a> (outside attorneys, "furious negotiations")</li>
+<li><a href="https://www.fox13now.com/news/local-news/box-elder-county/timeline-spotlights-twists-turns-of-controversial-box-elder-county-data-center-project" target="_blank" rel="noopener">FOX 13 timeline</a>; <a href="https://betterutah.org/mida-lawsuit/" target="_blank" rel="noopener">Better Utah lawsuit, June 3, 2026</a></li>
+<li><a href="https://www.newsfromthestates.com/article/5-things-know-about-mida-it-works-usher-massive-data-center" target="_blank" rel="noopener">Utah News Dispatch, 5 things to know about MIDA</a> (January referral)</li>
+<li><a href="https://www.sltrib.com/news/environment/2026/12/04/under-pressure-mida-pauses/" target="_blank" rel="noopener">Salt Lake Tribune, Dec. 4, 2026</a> (State Auditor on "measurable public benefit")</li>
+<li><a href="https://transparent.utah.gov/mida/" target="_blank" rel="noopener">State Auditor MIDA page</a>; <a href="https://le.utah.gov/Session/2026/bills/enrolled/HB0507.pdf" target="_blank" rel="noopener">H.B. 507 (2026), enrolled</a>; <a href="https://deseret.com/environment/2026/11/18/utah-leaders-present-how-theyre-changing-the-data-center-narrative/" target="_blank" rel="noopener">Deseret News, Nov. 18, 2026</a> (Cutler proposal)</li>
+<li><a href="https://www.sltrib.com/news/politics/2026/06/23/utah-senate-president-stuart-adams/" target="_blank" rel="noopener">Salt Lake Tribune, June 23, 2026</a> (Adams primary); <a href="https://www.sltrib.com/news/politics/2026/07/03/will-utah-senate-president-j/" target="_blank" rel="noopener">July 3, 2026</a> (Adams and MIDA seat); <a href="https://www.davisjournal.com/2026/06/29/576175/local-legislators-say-shake-up-in-senate-won-t-impact-county" target="_blank" rel="noopener">Davis Journal, June 29, 2026</a> (Stevenson not seeking reelection)</li>
+<li><a href="https://www.utah.gov/pmn/files/1477663.docx" target="_blank" rel="noopener">MIDA 2026 minutes</a> (Erik Rowland replaces Karl McMillan); <a href="https://www.utah.gov/pmn/files/1352397.pdf" target="_blank" rel="noopener">MIDA Resolution 2025-17</a> (Jefferson Moss term)</li>
+<li><a href="https://www.newsfromthestates.com/node/423677" target="_blank" rel="noopener">Utah News Dispatch</a> (Gov. Cox: the Stratos process "was not good")</li>
+<li><a href="https://kutv.com/news/local/experts-question-job-projections-for-massive-utah-data-center" target="_blank" rel="noopener">KUTV, jobs projections</a>; <a href="https://www.techrepublic.com/fr/article/news-kevin-oleary-wonder-valley-utah-job-estimates/" target="_blank" rel="noopener">TechRepublic, May 14, 2026</a>; <a href="https://www.aspeninstitute.org/blog-posts/data-centers-and-the-workforce/" target="_blank" rel="noopener">Aspen Institute (Brookings research)</a>; <a href="https://www.abqjournal.com/business/oracle-doubles-project-jupiter-job-projections-saying-operations-will-require-a-much-larger-team/2975266" target="_blank" rel="noopener">Albuquerque Journal, Project Jupiter</a></li>
+<li><a href="https://sltrib.com/news/2026/05/19/kevin-oleary-data-center-timeline" target="_blank" rel="noopener">Salt Lake Tribune timeline, May 19, 2026</a>; <a href="https://www.ksl.com/article/51504384/former-congressman-poised-to-profit-from-helping-kick-start-utah-data-center" target="_blank" rel="noopener">KSL, Jason Chaffetz</a>; <a href="https://www.deseret.com/magazine/2026/11/08/kevin-oleary-meets-resistance-on-data-center/" target="_blank" rel="noopener">Deseret News, Nov. 8, 2026</a>; <a href="https://www.fox13now.com/news/fox-13-investigates/county-commissioners-had-two-meetings-about-stratos-data-center-before-public-was-told" target="_blank" rel="noopener">FOX 13, March 25–26 meetings</a>; The Verge, reporting by Josh Dzieza (Pritchett and Chaffetz); O'Leary on Fox &amp; Friends, April 27, 2026; West GenCo LLC, Wyoming Secretary of State filing (formed Oct. 27, 2025)</li>
+<li><a href="https://governor.utah.gov/wp-content/uploads/FAQ-on-Stratos-Project.pdf" target="_blank" rel="noopener">Governor's Office, Stratos FAQ</a>; <a href="https://le.utah.gov/interim/2023/pdf/00003890.pdf" target="_blank" rel="noopener">MIDA presentation to the Legislature, Sept. 18, 2023</a> ($71,194,600 table); <a href="https://www.utleg.gov/event-streaming/committee/20650" target="_blank" rel="noopener">Oct. 21, 2026 hearing video</a>; <a href="https://sltrib.com/news/2026/07/29/oleary-box-elder-county-data" target="_blank" rel="noopener">Salt Lake Tribune, July 29, 2026</a> ("full steam ahead")</li>
+<li><a href="https://le.utah.gov/xcode/Title63H/Chapter1/C63H-1_1800010118000101.pdf" target="_blank" rel="noopener">Utah Code Title 63H, Chapter 1 (MIDA Act)</a>, §§63H-1-302, 501(4), 501(5), 502(5)</li>
+<li><a href="https://www.earthjustice.org/press/2026/groups-challenge-stratos-hyperscale-data-centers-proposed-water-use" target="_blank" rel="noopener">Earthjustice, protest of the Stratos water use application</a> (7.5 gigawatts)</li>
+<li><a href="https://www.csmonitor.com/Environment/2026/0901/utah-data-centers-stratos-project" target="_blank" rel="noopener">Christian Science Monitor, Sept. 1, 2026</a> (20,000 acres)</li>
+<li><a href="https://www.route-fifty.com/artificial-intelligence/2026/07/critics-call-more-details-about-stratos-data-center-utahs-west-desert/415019/" target="_blank" rel="noopener">Utah News Dispatch via Route Fifty, July 27, 2026</a> (MIDA "paused on Stratos")</li>
+<li><a href="who-decides-part-3-mida.html">The Hive, Who Decides, Part 3: MIDA (UP 100.15)</a></li>
+</ul></details></section>
+<p class="note" style="margin-top:20px">Call number UP 100.17 · Unelected Power, Statewide shelf. This page states what public records say; it does not reach any legal conclusion.</p>
+</main>
+<footer class="up-foot"><div class="in"><div id="up-shelf"></div></div></footer><script src="unelected-power-data.js?v=7"></script><script src="up-shelf.js?v=4"></script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  if(!window.L) return;
+  var map=L.map('map',{scrollWheelZoom:false}).setView([41.65,-112.3],8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  var pins=[
+    ['Stratos project area (Hansel Valley)',41.82,-112.50,1,'MIDA adopted the plan April 24, 2026; county consented May 4. Approximate.'],
+    ['Box Elder County offices (Brigham City)',41.51,-112.015,0,'County Commission. Gets the energy tax and sales tax under the county agreement.'],
+    ['Great Salt Lake (north arm)',41.45,-112.55,0,'The valley drains toward the lake.'],
+    ['Hill Air Force Base',41.12,-111.97,0,'"Associated" military land for Stratos.']
+  ];
+  pins.forEach(function(p){
+    L.circleMarker([p[1],p[2]],{radius:12,color:p[3]?'#b5652b':'#2c3e5c',fillColor:p[3]?'#b5652b':'#2c3e5c',fillOpacity:.85,weight:2})
+     .addTo(map).bindPopup('<b>'+p[0]+'</b><br>'+p[4]);
+  });
+})();
+(function(){
+  var r=document.getElementById('val');
+  function m(x){return '$'+(x>=1000?(x/1000).toFixed(1)+' billion':x.toFixed(0)+' million');}
+  function mm(x){return '$'+x.toFixed(1)+'M';}
+  function go(){
+    var v=+r.value; document.getElementById('valout').textContent=m(v);
+    var billed=v*0.012, back1=v*0.00273, rest=billed-back1, dev=rest*0.8, mida=rest*0.2;
+    document.getElementById('c1').textContent=mm(billed);
+    document.getElementById('c2').textContent=mm(back1+dev);
+    document.getElementById('c3').textContent=mm(mida);
+    document.getElementById('c4').textContent=mm(v*0.00927);
+  }
+  r.addEventListener('input',go); go();
+})();
+document.querySelectorAll('.hs-flip').forEach(function(f){f.addEventListener('click',function(){f.setAttribute('aria-expanded',f.getAttribute('aria-expanded')==='true'?'false':'true');});});
+</script>
+
+<div class="hb-foot"><img src="hive-bee.png" alt=""><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-tag">Independent · Accountability · Journalism</span><p class="hb-line">The Weber County Hive and Utah Hive Politics: the people's publication. We investigate what's best for the public as a whole, not for any party or special interest group. We report public records. You decide.</p><p class="hb-tips"><a class="hb-btn" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Send a tip</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">See a mistake? Tell us</a></p><p class="hb-small">We never name tipsters. When we correct a page, the fix and its date are shown on the page.</p><p class="hb-small"><a href="index.html" style="color:#d4af37">Unelected Power shelf</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/" style="color:#d4af37">Master Index (Hive library)</a> · <a href="https://webercountyhive.substack.com/" style="color:#d4af37">Read on Substack</a></p></div>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs"; mermaid.initialize({startOnLoad:true,theme:"base",themeVariables:{fontSize:"22px",primaryColor:"#eef2f7",primaryBorderColor:"#2c3e5c",primaryTextColor:"#1e2430",lineColor:"#b5652b"},flowchart:{useMaxWidth:true,nodeSpacing:30,rankSpacing:40}});</script>
+<script data-goatcounter="https://weberhive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

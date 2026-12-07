@@ -15,6 +15,17 @@
 
 const UNELECTED_POWER_PROFILES = [
   {
+    slug: "stratos-who-pays",
+    shelf: "100",
+    callNumber: "UP 100.17",
+    name: "Stratos: Who Pays, Who Gets Paid",
+    roleTag: "Who Decides series · MIDA · Stratos money, agreements and questions",
+    summary: "MIDA's signed Stratos agreements: a 1.2% payment to MIDA instead of property tax, 80% of the remainder paid back to the developer, a $10,000-per-megawatt floor for Box Elder County, no required school district share, no exit clause, and 29 topics of questions with follow-ups.",
+    tags: ["Who Decides", "MIDA", "Stratos", "Box Elder County", "Kevin O'Leary", "Tax Increment", "Questions to Ask"],
+    dateAdded: "2026-12-06",
+    dateUpdated: "2026-12-06"
+  },
+  {
     slug: "who-decides-part-3-mida",
     shelf: "100",
     callNumber: "UP 100.15",
