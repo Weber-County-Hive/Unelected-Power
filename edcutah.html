@@ -8,8 +8,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 :root{
   --paper:#ffffff; --paper-2:#eef2f7; --ink:#1e2430; --ink-soft:#4a5466;
-  --maroon:#2c3e5c; --maroon-2:#3a5078;
-  --gold:#9a521f; --gold-bg:#f8ece2;
+  --maroon:#14213D; --maroon-2:#24406E;
+  --gold:#1D4E89; --gold-bg:#EEF3FA;
   --line:#c9d3e1;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -30,7 +30,7 @@ h1.title{font-size:42px;line-height:1.1;margin-bottom:14px;color:#ffffff;}
 h1.title em{font-style:italic;color:var(--gold-bg);}
 p.dek{font-size:18px;color:#e6ecf5;max-width:640px;}
 .rc-row{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
-.pub-date{margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em;color:#f3c9a6;}
+.pub-date{margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em;color:#E8C766;}
 .rc-tag{display:inline-block;background:var(--gold-bg);border:1px solid var(--gold);color:var(--maroon);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.03em;text-transform:uppercase;padding:4px 11px;border-radius:4px;text-decoration:none;}
 .rc-tag:hover{background:var(--gold);color:#fff;}
 
@@ -82,10 +82,10 @@ footer .sub{color:#b9c6da;font-size:13px;margin-top:6px;}
 .bar-row .lbl{font-size:17px;font-weight:700;margin-bottom:4px;line-height:1.3;}
 .bar-track{display:flex;height:40px;background:#fff;border:1px solid var(--line);}
 .bar-track div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;}
-.b-pub{background:#1f3a68;} .b-priv{background:var(--gold);} .b-ut{background:var(--maroon);} .b-nat{background:#8592a6;}
+.b-pub{background:#1f3a68;} .b-priv{background:#8A6A1F;} .b-ut{background:var(--maroon);} .b-nat{background:#8592a6;}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-top:6px;}
 .legend span::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;}
-.legend .lp::before{background:#1f3a68;} .legend .lv::before{background:var(--gold);}
+.legend .lp::before{background:#1f3a68;} .legend .lv::before{background:#8A6A1F;}
 .legend .lu::before{background:var(--maroon);} .legend .ln::before{background:#8592a6;}
 .chart{background:#fff;border:1px solid var(--line);padding:18px 20px;margin:18px 0;}
 .chart h3{font-size:21px;margin-bottom:6px;}
@@ -100,7 +100,7 @@ details.gl{border:1px solid var(--line);background:#fff;margin-bottom:8px;paddin
 details.gl summary{font-weight:700;cursor:pointer;color:var(--maroon);font-size:16px;}
 details.gl p{margin:8px 0 0;font-size:15px;}
 .verified{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:2px 7px;border:1px solid;margin-left:6px;white-space:nowrap;}
-.v-yes{color:#1d6b3a;border-color:#1d6b3a;} .v-near{color:#9a521f;border-color:#9a521f;}
+.v-yes{color:#1d6b3a;border-color:#1d6b3a;} .v-near{color:#1D4E89;border-color:#A9822F;}
 
 .flow{background:var(--paper-2);border:1px solid var(--line);padding:22px 18px;margin:18px 0;}
 .flow-row{display:grid;grid-template-columns:1fr;gap:14px;max-width:560px;margin:0 auto;}
@@ -109,7 +109,7 @@ details.gl p{margin:8px 0 0;font-size:15px;}
 .fbox{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:16px 18px;font-size:18px;line-height:1.45;text-align:center;}
 .fbox .fh{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;margin-bottom:6px;color:var(--ink);}
 .fbox.pub{border-color:#1f3a68;} .fbox.pub .fh{color:#1f3a68;}
-.fbox.co{border-color:var(--gold);} .fbox.co .fh{color:#9a521f;}
+.fbox.co{border-color:var(--gold);} .fbox.co .fh{color:#1D4E89;}
 .fbox.edc{background:var(--ink);color:#ffffff;border-color:var(--ink);font-size:19px;} .fbox.edc .fh{color:var(--gold-bg);font-size:28px;}
 .fbox.near{border-style:dashed;}
 .arrow{text-align:center;font-size:30px;color:var(--gold);margin:10px 0;line-height:1.2;}
@@ -118,74 +118,74 @@ details.gl p{margin:8px 0 0;font-size:15px;}
 @media(max-width:700px){.flow-row.two,.flow-row.three{grid-template-columns:1fr;}}
 @media(max-width:600px){table.data{display:block;overflow-x:auto;}}
 
-/* ===== Unelected Power standard (slate blue & copper) — header, footer, Where/Who, call number ===== */
-.up-top{background:#1c2a40;color:#b9c6da;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+/* ===== Unelected Power standard (navy, blue & gold) — header, footer, Where/Who, call number ===== */
+.up-top{background:#14213D;color:#b9c6da;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
 .up-top .in{max-width:900px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .up-top a{color:#e6ecf5;text-decoration:none}
 .up-ww{max-width:900px;margin:26px auto 6px;padding:0 20px}
-.up-where{border:3px solid #2c3e5c;border-radius:10px;overflow:hidden;background:#fff}
-.up-where-h{background:#2c3e5c;color:#fff;padding:12px 18px}
-.up-lbl{font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#f3c9a6}
+.up-where{border:3px solid #14213D;border-radius:10px;overflow:hidden;background:#fff}
+.up-where-h{background:#14213D;color:#fff;padding:12px 18px}
+.up-lbl{font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#E8C766}
 .up-where-h .pl{font-size:21px;font-weight:700;margin-top:2px}
-.up-who{margin:14px 16px 16px;border:2px solid #9a521f;border-radius:8px}
-.up-who-h{background:#f8ece2;color:#9a521f;padding:6px 12px;font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;border-bottom:2px solid #9a521f}
+.up-who{margin:14px 16px 16px;border:2px solid #A9822F;border-radius:8px}
+.up-who-h{background:#EEF3FA;color:#1D4E89;padding:6px 12px;font:600 12.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;border-bottom:2px solid #A9822F}
 .up-who ul{list-style:none;margin:0;padding:6px 12px}
 .up-who li{padding:6px 0;border-bottom:1px solid #e3e8ef;font-size:17px;margin:0}
 .up-who li:last-child{border-bottom:none}
-.up-who li b{color:#2c3e5c}
+.up-who li b{color:#14213D}
 .up-connect ul{list-style:none;margin:0;padding:0}
-.up-connect li{border:1px solid #c9d3e1;border-left:5px solid #9a521f;background:#fff;padding:10px 14px;margin:0 0 10px;font-size:17px}
-.up-connect li a{font-weight:700;color:#2c3e5c}
+.up-connect li{border:1px solid #c9d3e1;border-left:5px solid #A9822F;background:#fff;padding:10px 14px;margin:0 0 10px;font-size:17px}
+.up-connect li a{font-weight:700;color:#14213D}
 .up-connect li span{display:block;color:#4a5466;font-size:15.5px;margin-top:2px}
 .up-sources details{border:1px solid #c9d3e1;background:#eef2f7;padding:12px 16px}
-.up-sources summary{cursor:pointer;font:600 15px 'IBM Plex Mono',monospace;color:#2c3e5c}
+.up-sources summary{cursor:pointer;font:600 15px 'IBM Plex Mono',monospace;color:#14213D}
 .up-sources li{margin:8px 0;font-size:16px}
-.up-foot{background:#1c2a40;color:#b9c6da;margin-top:30px;padding:28px 0 36px;font-size:16px}
+.up-foot{background:#14213D;color:#b9c6da;margin-top:30px;padding:28px 0 36px;font-size:16px}
 .up-foot .in{max-width:900px;margin:0 auto;padding:0 20px}
-.up-foot a{color:#f3c9a6}
+.up-foot a{color:#E8C766}
 #up-shelf{border:2px dashed #b9c6da;border-radius:10px;padding:16px 18px;margin-bottom:20px;color:#e6ecf5}
 .up-cn-big{font:600 17px 'IBM Plex Mono',monospace;margin-bottom:12px}
-.up-cn-big b{color:#f3c9a6}
+.up-cn-big b{color:#E8C766}
 .up-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.up-nav-btn{flex:1;min-width:220px;background:#2c3e5c;border:1px solid #4a6185;border-radius:8px;padding:12px 14px;color:#fff;text-decoration:none;font-size:16px}
+.up-nav-btn{flex:1;min-width:220px;background:#14213D;border:1px solid #4a6185;border-radius:8px;padding:12px 14px;color:#fff;text-decoration:none;font-size:16px}
 .up-nav-btn:last-child{text-align:right}
-.up-nav-btn b{color:#f3c9a6;font-family:'IBM Plex Mono',monospace}
+.up-nav-btn b{color:#E8C766;font-family:'IBM Plex Mono',monospace}
 .up-nav-btn.up-off{opacity:.5}
-.up-list summary{cursor:pointer;font:600 15px 'IBM Plex Mono',monospace;color:#f3c9a6;margin-bottom:6px}
+.up-list summary{cursor:pointer;font:600 15px 'IBM Plex Mono',monospace;color:#E8C766;margin-bottom:6px}
 .up-list ol{list-style:none;margin:8px 0 0;padding:0}
-.up-list li{margin:0;padding:5px 0;border-bottom:1px solid #2f4466}
+.up-list li{margin:0;padding:5px 0;border-bottom:1px solid #1D2F55}
 .up-list li a{color:#e6ecf5;text-decoration:none}
-.up-list li.up-shelf-head{color:#f3c9a6;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.1em;padding-top:12px;border-bottom:none}
+.up-list li.up-shelf-head{color:#E8C766;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.1em;padding-top:12px;border-bottom:none}
 .up-list li.up-here a{color:#fff;font-weight:700}
-.up-cn{font-family:'IBM Plex Mono',monospace;color:#f3c9a6;margin-right:6px}
+.up-cn{font-family:'IBM Plex Mono',monospace;color:#E8C766;margin-right:6px}
 .up-search{font-size:15px;margin-top:12px}
 .up-sub{font-size:14.5px;margin-top:8px;color:#b9c6da}
 
 /* Utah Hive Politics branding bars (top and bottom) */
-.hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px;}
+.hb-bar{background:#0d0b0a;border-bottom:1px solid #14213D;padding:10px 20px;}
 .hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none;}
 .hb-bar img{width:52px;height:52px;border-radius:4px;display:block;flex:none;}
 .hb-name{font-family:'Cinzel','Trajan Pro',Georgia,serif;color:#d4af37;font-size:16px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;display:block;}
-.hb-sub{font-family:Georgia,serif;font-style:italic;color:#b8956a;font-size:12.5px;letter-spacing:.02em;display:block;margin-top:2px;}
-.hb-foot{background:#0d0b0a;color:#b8956a;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif;}
+.hb-sub{font-family:Georgia,serif;font-style:italic;color:#A9822F;font-size:12.5px;letter-spacing:.02em;display:block;margin-top:2px;}
+.hb-foot{background:#0d0b0a;color:#A9822F;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif;}
 .hb-foot img{width:52px;height:52px;display:block;margin:0 auto 10px;}
 .hb-foot .hb-name{font-size:14px;}
-.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7650;margin-top:8px;display:block;}
+.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8A6A1F;margin-top:8px;display:block;}
 @media(max-width:600px){.hb-bar{padding:8px 16px}.hb-bar img{width:38px;height:38px}.hb-name{font-size:13px}.hb-sub{font-size:11.5px}}
 
-.hb-line-top{display:block;font-family:Georgia,serif;color:#e8d9b5;font-size:13px;margin-top:4px}
-.hb-line{max-width:720px;margin:14px auto 0;color:#e8d9b5;font-size:15.5px;line-height:1.5}
+.hb-line-top{display:block;font-family:Georgia,serif;color:#E8C766;font-size:13px;margin-top:4px}
+.hb-line{max-width:720px;margin:14px auto 0;color:#E8C766;font-size:15.5px;line-height:1.5}
 .hb-tips{margin:16px 0 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .hb-btn{display:inline-block;border:2px solid #d4af37;background:#d4af37;color:#0d0b0a;font:700 15px Georgia,serif;padding:10px 18px;border-radius:6px;text-decoration:none}
 .hb-btn2{background:transparent;color:#d4af37}
-.hb-small{font-size:12.5px;color:#8a7650;margin:6px 0 0}
+.hb-small{font-size:12.5px;color:#8A6A1F;margin:6px 0 0}
 @media(max-width:600px){.hb-line-top{font-size:11.5px}}
 
 /* Round 2: short version, questions to ask */
-.up-short{max-width:900px;margin:24px auto 6px;padding:18px 22px;background:#f8ece2;border-left:6px solid #9a521f;border-radius:6px}
-.up-short h2{margin:0 0 8px;font-size:24px;color:#2c3e5c;border:0;padding:0}
+.up-short{max-width:900px;margin:24px auto 6px;padding:18px 22px;background:#EEF3FA;border-left:6px solid #A9822F;border-radius:6px}
+.up-short h2{margin:0 0 8px;font-size:24px;color:#14213D;border:0;padding:0}
 .up-short li{font-size:18.5px;margin:6px 0}
-.up-short-more a{font-weight:700;color:#9a521f}
+.up-short-more a{font-weight:700;color:#1D4E89}
 .up-ask{max-width:900px;margin:26px auto;padding:0 20px}
 .up-ask li{font-size:18px;margin:10px 0}
 .up-short ul,.up-ask ul{margin:0 0 10px 22px;padding:0}
@@ -250,7 +250,7 @@ details.gl p{margin:8px 0 0;font-size:15px;}
     <p>EDCUtah's own investor page lists its supporters by tier. Public bodies, paid with tax money, appear in every top tier.</p>
     <div class="chart">
       <h3>Public bodies vs. companies in the top four tiers</h3>
-      <p class="sub">Each block is one named investor. Blue = a government or public authority. Copper = a company or private group.</p>
+      <p class="sub">Each block is one named investor. Blue = a government or public authority. Gold = a company or private group.</p>
       <div class="bars">
         <div class="bar-row"><div class="lbl">State of Utah Partner</div><div class="bar-track"><div class="b-pub" style="width:10%">1</div></div></div>
         <div class="bar-row"><div class="lbl">Visionary</div><div class="bar-track"><div class="b-pub" style="width:20%">2</div><div class="b-priv" style="width:20%">2</div></div></div>
@@ -279,7 +279,7 @@ details.gl p{margin:8px 0 0;font-size:15px;}
     <p>EDCUtah's board page (read Oct. 7, 2026) lists 3 officers, 21 board members and 6 ex officio members. Public officials are shown in blue.</p>
     <div class="chart">
       <h3>Who sits on the board</h3>
-      <p class="sub">Officers and voting board members (24 seats). Blue = elected official or public agency head. Copper = company.</p>
+      <p class="sub">Officers and voting board members (24 seats). Blue = elected official or public agency head. Gold = company.</p>
       <div class="bars">
         <div class="bar-row"><div class="lbl">Officers and board members</div><div class="bar-track"><div class="b-pub" style="width:37.5%">9 public</div><div class="b-priv" style="width:62.5%">15 companies</div></div></div>
         <div class="bar-row"><div class="lbl">Ex officio members</div><div class="bar-track"><div class="b-pub" style="width:83.3%">5 public</div><div class="b-priv" style="width:16.7%;min-width:60px;">1</div></div></div>
@@ -435,7 +435,7 @@ details.gl p{margin:8px 0 0;font-size:15px;}
   <section>
     <h2>Map: where the sites are</h2>
     <div id="map" role="region" aria-label="Map of Site Ready Utah sites"></div>
-    <p style="font-size:14px;color:var(--ink-soft);">Pins are approximate, placed at the city or described location, not the parcel. Copper pins: sites near a project already in the Hive record. Lakeview Business Park is not pinned because its location was not given.</p>
+    <p style="font-size:14px;color:var(--ink-soft);">Pins are approximate, placed at the city or described location, not the parcel. Gold pins: sites near a project already in the Hive record. Lakeview Business Park is not pinned because its location was not given.</p>
   </section>
 
   <section>
@@ -574,7 +574,7 @@ details.gl p{margin:8px 0 0;font-size:15px;}
     ['Washington City Mega Site (568.59 ac)',37.13,-113.51,0,'']
   ];
   sites.forEach(function(s){
-    L.circleMarker([s[1],s[2]],{radius:10,color:s[3]?'#9a521f':'#1f3a68',fillColor:s[3]?'#9a521f':'#1f3a68',fillOpacity:.85,weight:2})
+    L.circleMarker([s[1],s[2]],{radius:10,color:s[3]?'#A9822F':'#1f3a68',fillColor:s[3]?'#A9822F':'#1f3a68',fillOpacity:.85,weight:2})
      .addTo(map).bindPopup('<b>'+s[0]+'</b>'+(s[4]?'<br>'+s[4]:'')+'<br><i>Approximate location</i>');
   });
 })();
